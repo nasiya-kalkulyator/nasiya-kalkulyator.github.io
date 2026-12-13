@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nasiya kalkulyator</title>
+<meta name="claude:search" content="A simple, large-text installment plan calculator in Uzbek (Latin and Cyrillic), Russian and English. You enter the price, down payment, number of months and monthly payment for up to three offers and see the total cost, the overpayment in so'm and the real yearly rate, side by side. Clean blue and white layout with comparison bars. Also called a nasiya or rassrochka calculator.">
+<meta name="description" content="Nasiya kalkulyator: narx, boshlangʻich toʻlov, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻring. Калькулятор рассрочки в сумах. Installment cost calculator for Uzbekistan.">
+<link rel="canonical" href="https://nasiya-kalkulyator.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nasiya kalkulyator — nasiyaning haqiqiy narxi">
+<meta property="og:description" content="Qancha ortiqcha toʻlashingizni soʻmda koʻring. Переплата по рассрочке в сумах.">
+<meta property="og:url" content="https://nasiya-kalkulyator.github.io/">
+<meta name="theme-color" content="#1b45c9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#0b1020);--card:light-dark(#fff,#151b30);--ink:light-dark(#0f1630,#e8ecfa);--mute:light-dark(#3f4767,#b4bcda);--line:light-dark(#dfe4f3,#26304f);--blue:#1b45c9;--blue2:light-dark(#e7ecfb,#1c2550);--acc:#ffd84a;--over:light-dark(#e2553f,#ff7a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+h1,h2{line-height:1.08;margin:0;font-weight:800}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ld-fallback: phones too old for light-dark() (before iOS 17.5) get plain colours */
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#f4f6fc;--card:#fff;--ink:#0f1630;--mute:#3f4767;--line:#dfe4f3;--blue2:#e7ecfb;--over:#e2553f}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0b1020;--card:#151b30;--ink:#e8ecfa;--mute:#b4bcda;--line:#26304f;--blue2:#1c2550;--over:#ff7a63}
+}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:22px 0 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:15px;opacity:.9}
+.langs{display:flex;background:rgba(255,255,255,.14);border-radius:12px;padding:3px}
+.langs button{border:0;background:none;color:#fff;min-width:50px;min-height:44px;border-radius:9px;font-weight:700;font-size:16px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--blue)}
+header h1{font-size:clamp(32px,6vw,50px);margin-top:28px;max-width:16ch}
+header p{margin:12px 0 0;max-width:58ch;opacity:.88;font-size:17px}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top"><span class="brand">Nasiya kalkulyator</span>
+   <div class="langs" role="group" aria-label="Language"><button data-l="uz">UZ</button><button data-l="uzc">ЎЗ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div>
+  <h1 data-t="h1">Nasiyaning haqiqiy narxini biling</h1>
+  <p data-t="lead">Narx, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻrasiz.</p>
+ </div>
+</header>
+
+<style>
+.app{display:grid;gap:20px;margin-top:-40px;margin-bottom:20px}
+@media(min-width:820px){.app.single{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.single .mini,.single .ch{display:none}
+.single .ch+label{margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(15,22,48,.07)}
+.card.best{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tag{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.ch input{font-weight:800;font-size:17px;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:4px 2px;background:none}
+.del{flex:none;border:0;background:none;color:var(--mute);min-width:44px;min-height:44px;font-size:22px;border-radius:10px}
+.del:hover{background:var(--blue2)}
+label{display:block;font-size:16px;color:var(--ink);font-weight:700;margin-top:14px;margin-bottom:4px}
+input{width:100%;font:inherit;font-size:20px;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px}
+input::placeholder{font-weight:500;font-size:17px;color:var(--mute);opacity:.75}
+input:focus{border-color:var(--blue)}
+.f{position:relative}.f span{position:absolute;right:14px;top:50%;translate:0 -50%;color:var(--mute);font-size:16px;pointer-events:none}
+.f input{padding-right:58px}
+.mini{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px}
+.mini div{display:flex;justify-content:space-between;gap:10px}.mini b{font-weight:800;text-align:end}
+.add{display:block;width:100%;margin-top:12px;border:2px dashed var(--line);background:none;border-radius:14px;color:var(--blue);font-weight:700;font-size:15px;min-height:48px;padding:8px 14px}
+:root[data-theme=dark] .add{color:#8fa8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .add{color:#8fa8ff}}
+.multi .add{max-width:340px}
+.add:hover{background:var(--blue2)}
+.mini .warn{display:block;color:var(--over);font-weight:700;font-size:15px}
+.sample{font-size:15px;color:var(--mute);margin:10px 2px 0}
+</style>
+<main class="wrap app single" id="app">
+ <div>
+  <section class="offers" id="offers" aria-label="Offers"></section>
+  <p class="sample" id="sample" data-t="sample">Namuna raqamlar — oʻzingiznikini kiriting.</p>
+  <button class="add" id="add"></button>
+ </div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+.stats div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.stats span{display:block;font-size:16px;color:var(--mute);font-weight:700}
+.stats b{display:block;font-size:clamp(24px,4vw,30px);font-weight:800;margin-top:2px}
+.stats .hot{background:var(--acc);color:#101418}.stats .hot span{color:#3a3a2a}
+.res{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px)}
+.verdict{font-size:clamp(24px,4vw,34px)}
+.verdict em{font-style:normal;background:var(--acc);color:#101418;padding:0 6px;border-radius:6px}
+.sub{color:var(--mute);margin:10px 0 0;max-width:62ch}
+.bars{margin-top:26px;display:grid;gap:16px}
+.row .nm{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-bottom:6px;flex-wrap:wrap}
+.track{display:flex;height:36px;border-radius:9px;overflow:hidden;background:var(--blue2)}
+.p{background:var(--blue)}.o{background:var(--over)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+th,td{text-align:end;padding:10px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:start}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.win{font-weight:800;color:var(--blue)}
+:root[data-theme=dark] td.win{color:#8fa8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) td.win{color:#8fa8ff}}
+.more{margin-top:18px;border:0;background:none;color:var(--blue);font-weight:800;font-size:17px;min-height:48px;padding:0;text-decoration:underline;text-underline-offset:4px}
+:root[data-theme=dark] .more{color:#8fa8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .more{color:#8fa8ff}}
+.help{margin-top:22px;font-size:16px;color:var(--mute);max-width:70ch}
+footer{padding:10px 0 40px;font-size:16px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+ <section class="res" aria-live="polite">
+  <h2 class="verdict" id="verdict"></h2>
+  <p class="sub" id="vsub"></p>
+  <div class="stats" id="stats"></div>
+  <div class="stats" id="extra" hidden></div>
+  <button class="more" id="more" aria-expanded="false"></button>
+  <div class="bars" id="bars"></div>
+  <div class="key"><span><i style="background:var(--blue)"></i><span data-t="kPrice">Mahsulot narxi</span></span><span><i style="background:var(--over)"></i><span data-t="kOver">Ortiqcha toʻlov</span></span></div>
+  <table class="stack"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
+  <p class="help" id="help" data-t="help">Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.</p>
+ </section>
+</main>
+<footer class="wrap" data-t="foot">Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.</footer>
+
+<script>
+{
+const T={
+uz:{h1:"Nasiyaning haqiqiy narxini biling",lead:"Narx, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻrasiz.",sample:"Namuna raqamlar — oʻzingiznikini kiriting.",kPrice:"Mahsulot narxi",kOver:"Ortiqcha toʻlov",help:"Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.",foot:"Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.",
+name:"Taklif nomi",price:"Mahsulot qancha turadi?",down:"Boshida qancha toʻlaysiz?",months:"Necha oyga?",monthly:"Har oy qancha toʻlaysiz?",more:"Batafsil",less:"Yopish",ph:["masalan, 6 000 000","agar yoʻq boʻlsa — 0","masalan, 12","masalan, 650 000"],oy:"oy",som:"soʻm",total:"Jami toʻlaysiz",over:"Ortiqcha toʻlov",rate:"Haqiqiy yillik foiz",per:"Har 1 mln soʻm uchun ortiqcha",add:"+ Boshqa taklif bilan solishtirish",del:"Oʻchirish",offer:"Taklif",free:"foizsiz",
+one:(n,o)=>`Siz <em>${o} soʻm</em> ortiqcha toʻlaysiz`,
+oneSub:(n,t,p)=>`Mahsulot narxi ${p} soʻm, lekin jami ${t} soʻm toʻlaysiz.`,
+best:(n,d)=>`${n} eng arzon: <em>${d} soʻm</em> tejaysiz`,
+bestSub:(n,w)=>`Eng qimmat taklif (${w}) bilan solishtirganda. Jami eng kam pul toʻlanadigan taklif tanlandi.`,negH:"Raqamlarni tekshiring",neg:"Jami toʻlov mahsulot narxidan kam chiqdi — raqamlardan birida xato bor.",
+tie:"Takliflar bir xil narxda",empty:"Raqamlarni kiriting",emptySub:"Narx, muddat va oylik toʻlovni yozing."},
+uzc:{h1:"Насиянинг ҳақиқий нархини билинг",lead:"Нарх, муддат ва ойлик тўловни киритинг — қанча ортиқча тўлашингизни сўмда кўрасиз.",sample:"Намуна рақамлар — ўзингизникини киритинг.",kPrice:"Маҳсулот нархи",kOver:"Ортиқча тўлов",help:"Ҳақиқий йиллик фоиз — дўкон айтган фоиз эмас, балки ойлик тўловларингиздан ҳисобланган фоиз. Уни бошқа таклифлар билан солиштириш учун ишлатинг.",foot:"Ҳисоб-китоб тахминий: суғурта, комиссия ва кечикиш жарималари киритилмаган.",
+name:"Таклиф номи",price:"Маҳсулот қанча туради?",down:"Бошида қанча тўлайсиз?",months:"Неча ойга?",monthly:"Ҳар ой қанча тўлайсиз?",more:"Батафсил",less:"Ёпиш",ph:["масалан, 6 000 000","агар йўқ бўлса — 0","масалан, 12","масалан, 650 000"],oy:"ой",som:"сўм",total:"Жами тўлайсиз",over:"Ортиқча тўлов",rate:"Ҳақиқий йиллик фоиз",per:"Ҳар 1 млн сўм учун ортиқча",add:"+ Бошқа таклиф билан солиштириш",del:"Ўчириш",offer:"Таклиф",free:"фоизсиз",
+one:(n,o)=>`Сиз <em>${o} сўм</em> ортиқча тўлайсиз`,
+oneSub:(n,t,p)=>`Маҳсулот нархи ${p} сўм, лекин жами ${t} сўм тўлайсиз.`,
+best:(n,d)=>`${n} энг арзон: <em>${d} сўм</em> тежайсиз`,
+bestSub:(n,w)=>`Энг қиммат таклиф (${w}) билан солиштирганда. Жами энг кам пул тўланадиган таклиф танланди.`,negH:"Рақамларни текширинг",neg:"Жами тўлов маҳсулот нархидан кам чиқди — рақамлардан бирида хато бор.",
+tie:"Таклифлар бир хил нархда",empty:"Рақамларни киритинг",emptySub:"Нарх, муддат ва ойлик тўловни ёзинг."},
+ru:{h1:"Узнайте настоящую цену рассрочки",lead:"Введите цену, срок и ежемесячный платёж — увидите переплату в сумах.",sample:"Пример — введите свои цифры.",kPrice:"Цена товара",kOver:"Переплата",help:"Реальная годовая ставка — не та, что называет магазин, а рассчитанная по вашим ежемесячным платежам. Используйте её, чтобы сравнивать предложения.",foot:"Расчёт приблизительный: страховка, комиссии и штрафы за просрочку не учтены.",
+name:"Название",price:"Сколько стоит товар?",down:"Сколько платите сразу?",months:"На сколько месяцев?",monthly:"Сколько платите каждый месяц?",more:"Подробнее",less:"Скрыть",ph:["например, 6 000 000","если нет — 0","например, 12","например, 650 000"],oy:"мес",som:"сум",total:"Всего заплатите",over:"Переплата",rate:"Реальная годовая ставка",per:"Переплата на каждый 1 млн сум",add:"+ Сравнить с другим предложением",del:"Удалить",offer:"Предложение",free:"без процентов",
+one:(n,o)=>`Вы переплатите <em>${o} сум</em>`,
+oneSub:(n,t,p)=>`Товар стоит ${p} сум, а заплатите вы ${t} сум.`,
+best:(n,d)=>`${n} — выгоднее всего: экономия <em>${d} сум</em>`,
+bestSub:(n,w)=>`По сравнению с самым дорогим вариантом (${w}). Выбрано предложение, по которому вы заплатите меньше всего.`,negH:"Проверьте цифры",neg:"Сумма платежей получилась меньше цены товара — где-то ошибка в цифрах.",
+tie:"Предложения стоят одинаково",empty:"Введите цифры",emptySub:"Укажите цену, срок и ежемесячный платёж."},
+en:{h1:"See the real cost of an installment plan",lead:"Enter the price, term and monthly payment to see how much extra you pay in so'm.",sample:"Sample numbers — enter your own.",kPrice:"Product price",kOver:"Overpayment",help:"The real yearly rate is not the rate the shop advertises; it is worked out from your actual monthly payments. Use it to compare offers.",foot:"Estimate only: insurance, fees and late-payment fines are not included.",
+name:"Offer name",price:"How much does it cost?",down:"How much do you pay upfront?",months:"For how many months?",monthly:"How much do you pay each month?",more:"More details",less:"Hide",ph:["e.g. 6 000 000","if none — 0","e.g. 12","e.g. 650 000"],oy:"mo",som:"so'm",total:"You pay in total",over:"Overpayment",rate:"Real yearly rate",per:"Extra per 1 mln so'm",add:"+ Compare with another offer",del:"Remove",offer:"Offer",free:"interest-free",
+one:(n,o)=>`You overpay <em>${o} so'm</em>`,
+oneSub:(n,t,p)=>`The product costs ${p} so'm, but you pay ${t} so'm in total.`,
+best:(n,d)=>`${n} is cheapest: you save <em>${d} so'm</em>`,
+bestSub:(n,w)=>`Compared with the most expensive offer (${w}). The offer where you pay the least in total wins.`,negH:"Check your numbers",neg:"The payments add up to less than the price — one of the numbers is probably wrong.",
+tie:"The offers cost the same",empty:"Enter your numbers",emptySub:"Fill in the price, term and monthly payment."}
+};
+const SAMPLE=[{n:"",p:6000000,d:0,m:12,pm:650000}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=x=>Math.round(x).toLocaleString("ru-RU").replace(/ |,/g," ");
+const num=s=>+String(s).replace(/[^\d.]/g,"")||0;
+let st={lang:"uz",offers:SAMPLE.map(o=>({...o})),edited:false};
+try{const s=JSON.parse(localStorage.getItem("nasiya-sodda")||"null");if(s&&s.offers&&s.offers.length)st=s.edited?s:{...st,lang:s.lang||"uz"}}catch(e){}
+const save=()=>{try{localStorage.setItem("nasiya-sodda",JSON.stringify(st))}catch(e){}};
+
+function calc(o){
+ const L=o.p-o.d,n=o.m,M=o.pm,total=o.d+n*M,over=total-o.p;
+ if(!(o.p>0&&n>0&&M>0))return null;
+ if(over<-0.5)return{neg:true};
+ let r=0;
+ if(n*M>L&&L>0){let lo=1e-9,hi=2;
+  const f=r=>M*(1-Math.pow(1+r,-n))/r-L;
+  for(let i=0;i<100;i++){const mid=(lo+hi)/2;f(mid)>0?lo=mid:hi=mid}r=(lo+hi)/2}
+ const apr=(Math.pow(1+r,12)-1)*100;
+ return{total,over,apr,per:o.p>0?over/o.p*1e6:0};
+}
+const nm=(o,i)=>o.n.trim()||`${T[st.lang].offer} ${"ABC"[i]}`;
+
+function cards(){
+ const t=T[st.lang];
+ const f=(i,k,lab,unit)=>`<label for="${k}${i}">${lab}</label><div class="f"><input id="${k}${i}" data-i="${i}" data-k="${k}" inputmode="numeric" placeholder="${t.ph["p d m pm".split(" ").indexOf(k)]}" value="${st.offers[i][k]?(k=="m"?st.offers[i][k]:fmt(st.offers[i][k])):""}"><span>${unit}</span></div>`;
+ $("#offers").innerHTML=st.offers.map((o,i)=>`<article class="card" id="c${i}">
+  <div class="ch"><span class="tag">${"ABC"[i]}</span><input aria-label="${t.name}" data-i="${i}" data-k="n" value="${esc(o.n)}" placeholder="${t.offer} ${"ABC"[i]}">${st.offers.length>1?`<button class="del" data-del="${i}" aria-label="${t.del}" title="${t.del}">×</button>`:""}</div>
+  ${f(i,"p",t.price,t.som)}${f(i,"d",t.down,t.som)}${f(i,"m",t.months,t.oy)}${f(i,"pm",t.monthly,t.som)}
+  <div class="mini" id="mini${i}"></div></article>`).join("");
+ const one=st.offers.length==1;$("#app").classList.toggle("single",one);$("#app").classList.toggle("multi",!one);
+ $("#add").textContent=t.add;$("#add").hidden=st.offers.length>=3;
+ results();
+}
+
+function results(){
+ const t=T[st.lang],R=st.offers.map(calc);
+ $("#sample").hidden=st.edited;
+ st.offers.forEach((o,i)=>{const r=R[i],el=$("#mini"+i);if(!el)return;
+  el.innerHTML=r&&r.neg?`<span class="warn">${t.neg}</span>`:r?`<div><span>${t.total}</span><b>${fmt(r.total)} ${t.som}</b></div><div><span>${t.over}</span><b>${fmt(r.over)} ${t.som}</b></div><div><span>${t.rate}</span><b>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</b></div>`:""});
+ const ok=R.map((r,i)=>r&&!r.neg&&{r,i}).filter(Boolean);
+ document.querySelectorAll(".card").forEach(c=>c.classList.remove("best"));
+ $("#stats").innerHTML="";$("#extra").innerHTML="";$("table.stack").hidden=ok.length<2;
+ const single=ok.length==1;$("#more").hidden=!single;$("#extra").hidden=!(single&&st.more);$("#help").hidden=single&&!st.more;
+ $("#more").textContent=st.more?t.less:t.more;$("#more").setAttribute("aria-expanded",!!st.more);
+ if(!ok.length){const bad=R.some(r=>r&&r.neg);$("#verdict").innerHTML=bad?t.negH:t.empty;$("#vsub").textContent=bad?t.neg:t.emptySub;$("#bars").innerHTML="";$("#thead").innerHTML="";$("#tbody").innerHTML="";return}
+ const s=[...ok].sort((a,b)=>a.r.total-b.r.total),b=s[0],w=s[s.length-1];
+ if(ok.length==1){$("#verdict").innerHTML=t.one(esc(nm(st.offers[b.i],b.i)),fmt(b.r.over));$("#vsub").textContent=t.oneSub(0,fmt(b.r.total),fmt(st.offers[b.i].p));
+  const r=b.r;$("#stats").innerHTML=`<div class="hot"><span>${t.over}</span><b>${fmt(r.over)} ${t.som}</b></div><div><span>${t.total}</span><b>${fmt(r.total)} ${t.som}</b></div>`;
+  $("#extra").innerHTML=`<div><span>${t.per}</span><b>${fmt(r.per)} ${t.som}</b></div><div><span>${t.rate}</span><b>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</b></div>`}
+ else if(w.r.total-b.r.total<1){$("#verdict").innerHTML=t.tie;$("#vsub").textContent=""}
+ else{$("#c"+b.i).classList.add("best");$("#verdict").innerHTML=t.best(esc(nm(st.offers[b.i],b.i)),fmt(w.r.total-b.r.total));$("#vsub").textContent=t.bestSub(0,nm(st.offers[w.i],w.i))}
+ const max=Math.max(...ok.map(x=>Math.max(x.r.total,st.offers[x.i].p)));
+ $("#bars").innerHTML=ok.map(({r,i})=>{const o=st.offers[i],pp=Math.min(o.p,r.total)/max*100,op=Math.max(r.over,0)/max*100;
+  return`<div class="row"><div class="nm"><span>${ok.length>1?"ABC"[i]+" · "+esc(nm(o,i)):t.total}</span><span>${fmt(r.total)} ${t.som}</span></div><div class="track"><div class="p" style="width:${pp}%"></div><div class="o" style="width:${op}%"></div></div></div>`}).join("");
+ $("#thead").innerHTML=`<th></th><th>${t.total}</th><th>${t.over}</th><th>${t.per}</th><th>${t.rate}</th>`;
+ $("#tbody").innerHTML=ok.map(({r,i})=>{const c=ok.length>1&&i==b.i?' class="win"':"";
+  return`<tr><td>${"ABC"[i]} · ${esc(nm(st.offers[i],i))}</td><td${c}>${fmt(r.total)} ${t.som}</td><td${c}>${fmt(r.over)} ${t.som}</td><td${c}>${fmt(r.per)} ${t.som}</td><td${c}>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</td></tr>`}).join("");
+}
+
+function lang(l){if(!T[l])l="uz";st.lang=l;document.documentElement.lang=l=="uzc"?"uz-Cyrl":l;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
+ save();cards()}
+
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)lang(b.dataset.l)});
+$("#offers").addEventListener("input",e=>{const x=e.target,i=x.dataset.i,k=x.dataset.k;if(i==null)return;
+ if(k=="n")st.offers[i].n=x.value;
+ else{const pos=x.value.length-x.selectionStart;st.offers[i][k]=num(x.value);
+  if(k!="m"){x.value=st.offers[i][k]?fmt(st.offers[i][k]):"";const p=Math.max(0,x.value.length-pos);x.setSelectionRange(p,p)}}
+ st.edited=true;save();results()});
+$("#more").addEventListener("click",()=>{st.more=!st.more;save();results()});
+$("#add").addEventListener("click",()=>{st.offers.push({n:"",p:st.offers[0].p||0,d:0,m:12,pm:0});st.edited=true;save();cards();$("#pm"+(st.offers.length-1)).focus()});
+$("#offers").addEventListener("click",e=>{
+ const d=e.target.closest("[data-del]");if(d){st.offers.splice(+d.dataset.del,1);save();cards()}});
+lang(st.lang);
+}
+</script>
+</body>
+</html>
