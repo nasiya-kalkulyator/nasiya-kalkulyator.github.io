@@ -88,6 +88,7 @@ input:focus{border-color:var(--blue)}
   <section class="offers" id="offers" aria-label="Offers"></section>
   <p class="sample" id="sample" data-t="sample">Namuna raqamlar — oʻzingiznikini kiriting.</p>
   <button class="add" id="add"></button>
+  <button class="more clear" id="clear"></button>
  </div>
 
 <style>
@@ -116,6 +117,7 @@ td.win{font-weight:800;color:var(--blue)}
 .more{margin-top:18px;border:0;background:none;color:var(--blue);font-weight:800;font-size:17px;min-height:48px;padding:0;text-decoration:underline;text-underline-offset:4px}
 :root[data-theme=dark] .more{color:#8fa8ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .more{color:#8fa8ff}}
+.clear{margin-top:6px}
 .help{margin-top:22px;font-size:16px;color:var(--mute);max-width:70ch}
 footer{padding:10px 0 40px;font-size:16px;color:var(--mute)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -138,28 +140,28 @@ footer{padding:10px 0 40px;font-size:16px;color:var(--mute)}
 {
 const T={
 uz:{h1:"Nasiyaning haqiqiy narxini biling",lead:"Narx, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻrasiz.",sample:"Namuna raqamlar — oʻzingiznikini kiriting.",kPrice:"Mahsulot narxi",kOver:"Ortiqcha toʻlov",help:"Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.",foot:"Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.",
-name:"Taklif nomi",price:"Mahsulot qancha turadi?",down:"Boshida qancha toʻlaysiz?",months:"Necha oyga?",monthly:"Har oy qancha toʻlaysiz?",more:"Batafsil",less:"Yopish",ph:["masalan, 6 000 000","agar yoʻq boʻlsa — 0","masalan, 12","masalan, 650 000"],oy:"oy",som:"soʻm",total:"Jami toʻlaysiz",over:"Ortiqcha toʻlov",rate:"Haqiqiy yillik foiz",per:"Har 1 mln soʻm uchun ortiqcha",add:"+ Boshqa taklif bilan solishtirish",del:"Oʻchirish",offer:"Taklif",free:"foizsiz",
+name:"Taklif nomi",price:"Mahsulot qancha turadi?",down:"Boshida qancha toʻlaysiz?",months:"Necha oyga?",monthly:"Har oy qancha toʻlaysiz?",more:"Batafsil",less:"Yopish",ph:["masalan, 6 000 000","agar yoʻq boʻlsa — 0","masalan, 12","masalan, 650 000"],oy:"oy",som:"soʻm",total:"Jami toʻlaysiz",over:"Ortiqcha toʻlov",rate:"Haqiqiy yillik foiz",per:"Har 1 mln soʻm uchun ortiqcha",add:"+ Boshqa taklif bilan solishtirish",clear:"Tozalash",downBad:"Boshida toʻlanadigan pul mahsulot narxidan kam boʻlishi kerak.",del:"Oʻchirish",offer:"Taklif",free:"foizsiz",
 one:(n,o)=>`Siz <em>${o} soʻm</em> ortiqcha toʻlaysiz`,
 oneSub:(n,t,p)=>`Mahsulot narxi ${p} soʻm, lekin jami ${t} soʻm toʻlaysiz.`,
 best:(n,d)=>`${n} eng arzon: <em>${d} soʻm</em> tejaysiz`,
 bestSub:(n,w)=>`Eng qimmat taklif (${w}) bilan solishtirganda. Jami eng kam pul toʻlanadigan taklif tanlandi.`,negH:"Raqamlarni tekshiring",neg:"Jami toʻlov mahsulot narxidan kam chiqdi — raqamlardan birida xato bor.",
 tie:"Takliflar bir xil narxda",empty:"Raqamlarni kiriting",emptySub:"Narx, muddat va oylik toʻlovni yozing."},
 uzc:{h1:"Насиянинг ҳақиқий нархини билинг",lead:"Нарх, муддат ва ойлик тўловни киритинг — қанча ортиқча тўлашингизни сўмда кўрасиз.",sample:"Намуна рақамлар — ўзингизникини киритинг.",kPrice:"Маҳсулот нархи",kOver:"Ортиқча тўлов",help:"Ҳақиқий йиллик фоиз — дўкон айтган фоиз эмас, балки ойлик тўловларингиздан ҳисобланган фоиз. Уни бошқа таклифлар билан солиштириш учун ишлатинг.",foot:"Ҳисоб-китоб тахминий: суғурта, комиссия ва кечикиш жарималари киритилмаган.",
-name:"Таклиф номи",price:"Маҳсулот қанча туради?",down:"Бошида қанча тўлайсиз?",months:"Неча ойга?",monthly:"Ҳар ой қанча тўлайсиз?",more:"Батафсил",less:"Ёпиш",ph:["масалан, 6 000 000","агар йўқ бўлса — 0","масалан, 12","масалан, 650 000"],oy:"ой",som:"сўм",total:"Жами тўлайсиз",over:"Ортиқча тўлов",rate:"Ҳақиқий йиллик фоиз",per:"Ҳар 1 млн сўм учун ортиқча",add:"+ Бошқа таклиф билан солиштириш",del:"Ўчириш",offer:"Таклиф",free:"фоизсиз",
+name:"Таклиф номи",price:"Маҳсулот қанча туради?",down:"Бошида қанча тўлайсиз?",months:"Неча ойга?",monthly:"Ҳар ой қанча тўлайсиз?",more:"Батафсил",less:"Ёпиш",ph:["масалан, 6 000 000","агар йўқ бўлса — 0","масалан, 12","масалан, 650 000"],oy:"ой",som:"сўм",total:"Жами тўлайсиз",over:"Ортиқча тўлов",rate:"Ҳақиқий йиллик фоиз",per:"Ҳар 1 млн сўм учун ортиқча",add:"+ Бошқа таклиф билан солиштириш",clear:"Тозалаш",downBad:"Бошида тўланадиган пул маҳсулот нархидан кам бўлиши керак.",del:"Ўчириш",offer:"Таклиф",free:"фоизсиз",
 one:(n,o)=>`Сиз <em>${o} сўм</em> ортиқча тўлайсиз`,
 oneSub:(n,t,p)=>`Маҳсулот нархи ${p} сўм, лекин жами ${t} сўм тўлайсиз.`,
 best:(n,d)=>`${n} энг арзон: <em>${d} сўм</em> тежайсиз`,
 bestSub:(n,w)=>`Энг қиммат таклиф (${w}) билан солиштирганда. Жами энг кам пул тўланадиган таклиф танланди.`,negH:"Рақамларни текширинг",neg:"Жами тўлов маҳсулот нархидан кам чиқди — рақамлардан бирида хато бор.",
 tie:"Таклифлар бир хил нархда",empty:"Рақамларни киритинг",emptySub:"Нарх, муддат ва ойлик тўловни ёзинг."},
 ru:{h1:"Узнайте настоящую цену рассрочки",lead:"Введите цену, срок и ежемесячный платёж — увидите переплату в сумах.",sample:"Пример — введите свои цифры.",kPrice:"Цена товара",kOver:"Переплата",help:"Реальная годовая ставка — не та, что называет магазин, а рассчитанная по вашим ежемесячным платежам. Используйте её, чтобы сравнивать предложения.",foot:"Расчёт приблизительный: страховка, комиссии и штрафы за просрочку не учтены.",
-name:"Название",price:"Сколько стоит товар?",down:"Сколько платите сразу?",months:"На сколько месяцев?",monthly:"Сколько платите каждый месяц?",more:"Подробнее",less:"Скрыть",ph:["например, 6 000 000","если нет — 0","например, 12","например, 650 000"],oy:"мес",som:"сум",total:"Всего заплатите",over:"Переплата",rate:"Реальная годовая ставка",per:"Переплата на каждый 1 млн сум",add:"+ Сравнить с другим предложением",del:"Удалить",offer:"Предложение",free:"без процентов",
+name:"Название",price:"Сколько стоит товар?",down:"Сколько платите сразу?",months:"На сколько месяцев?",monthly:"Сколько платите каждый месяц?",more:"Подробнее",less:"Скрыть",ph:["например, 6 000 000","если нет — 0","например, 12","например, 650 000"],oy:"мес",som:"сум",total:"Всего заплатите",over:"Переплата",rate:"Реальная годовая ставка",per:"Переплата на каждый 1 млн сум",add:"+ Сравнить с другим предложением",clear:"Очистить",downBad:"Первый платёж должен быть меньше цены товара.",del:"Удалить",offer:"Предложение",free:"без процентов",
 one:(n,o)=>`Вы переплатите <em>${o} сум</em>`,
 oneSub:(n,t,p)=>`Товар стоит ${p} сум, а заплатите вы ${t} сум.`,
 best:(n,d)=>`${n} — выгоднее всего: экономия <em>${d} сум</em>`,
 bestSub:(n,w)=>`По сравнению с самым дорогим вариантом (${w}). Выбрано предложение, по которому вы заплатите меньше всего.`,negH:"Проверьте цифры",neg:"Сумма платежей получилась меньше цены товара — где-то ошибка в цифрах.",
 tie:"Предложения стоят одинаково",empty:"Введите цифры",emptySub:"Укажите цену, срок и ежемесячный платёж."},
 en:{h1:"See the real cost of an installment plan",lead:"Enter the price, term and monthly payment to see how much extra you pay in so'm.",sample:"Sample numbers — enter your own.",kPrice:"Product price",kOver:"Overpayment",help:"The real yearly rate is not the rate the shop advertises; it is worked out from your actual monthly payments. Use it to compare offers.",foot:"Estimate only: insurance, fees and late-payment fines are not included.",
-name:"Offer name",price:"How much does it cost?",down:"How much do you pay upfront?",months:"For how many months?",monthly:"How much do you pay each month?",more:"More details",less:"Hide",ph:["e.g. 6 000 000","if none — 0","e.g. 12","e.g. 650 000"],oy:"mo",som:"so'm",total:"You pay in total",over:"Overpayment",rate:"Real yearly rate",per:"Extra per 1 mln so'm",add:"+ Compare with another offer",del:"Remove",offer:"Offer",free:"interest-free",
+name:"Offer name",price:"How much does it cost?",down:"How much do you pay upfront?",months:"For how many months?",monthly:"How much do you pay each month?",more:"More details",less:"Hide",ph:["e.g. 6 000 000","if none — 0","e.g. 12","e.g. 650 000"],oy:"mo",som:"so'm",total:"You pay in total",over:"Overpayment",rate:"Real yearly rate",per:"Extra per 1 mln so'm",add:"+ Compare with another offer",clear:"Clear",downBad:"The upfront payment should be less than the price.",del:"Remove",offer:"Offer",free:"interest-free",
 one:(n,o)=>`You overpay <em>${o} so'm</em>`,
 oneSub:(n,t,p)=>`The product costs ${p} so'm, but you pay ${t} so'm in total.`,
 best:(n,d)=>`${n} is cheapest: you save <em>${d} so'm</em>`,
@@ -178,6 +180,7 @@ const save=()=>{try{localStorage.setItem("nasiya-sodda",JSON.stringify(st))}catc
 function calc(o){
  const L=o.p-o.d,n=o.m,M=o.pm,total=o.d+n*M,over=total-o.p;
  if(!(o.p>0&&n>0&&M>0))return null;
+ if(o.d>=o.p)return{neg:true,down:true};
  if(over<-0.5)return{neg:true};
  let r=0;
  if(n*M>L&&L>0){let lo=1e-9,hi=2;
@@ -196,21 +199,21 @@ function cards(){
   ${f(i,"p",t.price,t.som)}${f(i,"d",t.down,t.som)}${f(i,"m",t.months,t.oy)}${f(i,"pm",t.monthly,t.som)}
   <div class="mini" id="mini${i}"></div></article>`).join("");
  const one=st.offers.length==1;$("#app").classList.toggle("single",one);$("#app").classList.toggle("multi",!one);
- $("#add").textContent=t.add;$("#add").hidden=st.offers.length>=3;
+ $("#add").textContent=t.add;$("#add").hidden=st.offers.length>=3;$("#clear").textContent=t.clear;
  results();
 }
 
 function results(){
  const t=T[st.lang],R=st.offers.map(calc);
- $("#sample").hidden=st.edited;
+ $("#sample").hidden=st.edited;$("#clear").hidden=st.offers.length==1&&!["n","p","d","m","pm"].some(k=>st.offers[0][k]);
  st.offers.forEach((o,i)=>{const r=R[i],el=$("#mini"+i);if(!el)return;
-  el.innerHTML=r&&r.neg?`<span class="warn">${t.neg}</span>`:r?`<div><span>${t.total}</span><b>${fmt(r.total)} ${t.som}</b></div><div><span>${t.over}</span><b>${fmt(r.over)} ${t.som}</b></div><div><span>${t.rate}</span><b>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</b></div>`:""});
+  el.innerHTML=r&&r.neg?`<span class="warn">${r.down?t.downBad:t.neg}</span>`:r?`<div><span>${t.total}</span><b>${fmt(r.total)} ${t.som}</b></div><div><span>${t.over}</span><b>${fmt(r.over)} ${t.som}</b></div><div><span>${t.rate}</span><b>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</b></div>`:""});
  const ok=R.map((r,i)=>r&&!r.neg&&{r,i}).filter(Boolean);
  document.querySelectorAll(".card").forEach(c=>c.classList.remove("best"));
  $("#stats").innerHTML="";$("#extra").innerHTML="";$("table.stack").hidden=ok.length<2;
- const single=ok.length==1;$("#more").hidden=!single;$("#extra").hidden=!(single&&st.more);$("#help").hidden=single&&!st.more;
+ const single=ok.length==1;$("#more").hidden=!single;$("#extra").hidden=!(single&&st.more);$("#help").hidden=!ok.length||single&&!st.more;$(".key").hidden=!ok.length;
  $("#more").textContent=st.more?t.less:t.more;$("#more").setAttribute("aria-expanded",!!st.more);
- if(!ok.length){const bad=R.some(r=>r&&r.neg);$("#verdict").innerHTML=bad?t.negH:t.empty;$("#vsub").textContent=bad?t.neg:t.emptySub;$("#bars").innerHTML="";$("#thead").innerHTML="";$("#tbody").innerHTML="";return}
+ if(!ok.length){const bad=R.find(r=>r&&r.neg);$("#verdict").innerHTML=bad?t.negH:t.empty;$("#vsub").textContent=bad?(bad.down?t.downBad:t.neg):t.emptySub;$("#bars").innerHTML="";$("#thead").innerHTML="";$("#tbody").innerHTML="";return}
  const s=[...ok].sort((a,b)=>a.r.total-b.r.total),b=s[0],w=s[s.length-1];
  if(ok.length==1){$("#verdict").innerHTML=t.one(esc(nm(st.offers[b.i],b.i)),fmt(b.r.over));$("#vsub").textContent=t.oneSub(0,fmt(b.r.total),fmt(st.offers[b.i].p));
   const r=b.r;$("#stats").innerHTML=`<div class="hot"><span>${t.over}</span><b>${fmt(r.over)} ${t.som}</b></div><div><span>${t.total}</span><b>${fmt(r.total)} ${t.som}</b></div>`;
@@ -236,8 +239,13 @@ $("#offers").addEventListener("input",e=>{const x=e.target,i=x.dataset.i,k=x.dat
  else{const pos=x.value.length-x.selectionStart;st.offers[i][k]=num(x.value);
   if(k!="m"){x.value=st.offers[i][k]?fmt(st.offers[i][k]):"";const p=Math.max(0,x.value.length-pos);x.setSelectionRange(p,p)}}
  st.edited=true;save();results()});
+/* the sample number is selected on tap, so typing replaces it instead of adding to it */
+const own=new Set(st.edited?["p0","d0","m0","pm0"]:[]);
+$("#offers").addEventListener("input",e=>own.add(e.target.id));
+for(const ev of["focusin","click"])$("#offers").addEventListener(ev,e=>{const x=e.target;if(/^(p|d|m|pm)0$/.test(x.id)&&!own.has(x.id))x.select()});
 $("#more").addEventListener("click",()=>{st.more=!st.more;save();results()});
 $("#add").addEventListener("click",()=>{st.offers.push({n:"",p:st.offers[0].p||0,d:0,m:12,pm:0});st.edited=true;save();cards();$("#pm"+(st.offers.length-1)).focus()});
+$("#clear").addEventListener("click",()=>{st.offers=[{n:"",p:0,d:0,m:0,pm:0}];st.edited=true;st.more=false;save();cards();$("#p0").focus()});
 $("#offers").addEventListener("click",e=>{
  const d=e.target.closest("[data-del]");if(d){st.offers.splice(+d.dataset.del,1);save();cards()}});
 lang(st.lang);
