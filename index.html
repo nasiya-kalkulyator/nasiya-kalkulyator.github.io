@@ -3,14 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nasiya kalkulyator</title>
+<title>Nasiya kalkulyator — nasiya va muddatli toʻlovni hisoblash</title>
 <meta name="claude:search" content="A simple, large-text installment plan calculator in Uzbek (Latin and Cyrillic), Russian and English. You enter the price, down payment, number of months and monthly payment for up to three offers and see the total cost, the overpayment in so'm and the real yearly rate, side by side. Clean blue and white layout with comparison bars. Also called a nasiya or rassrochka calculator.">
-<meta name="description" content="Nasiya kalkulyator: narx, boshlangʻich toʻlov, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻring. Калькулятор рассрочки в сумах. Installment cost calculator for Uzbekistan.">
+<meta name="description" content="Bepul nasiya kalkulyator: narx, boshlangʻich toʻlov, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻring.">
 <link rel="canonical" href="https://nasiya-kalkulyator.github.io/">
+<link rel="alternate" hreflang="uz" href="https://nasiya-kalkulyator.github.io/">
+<link rel="alternate" hreflang="ru" href="https://nasiya-kalkulyator.github.io/ru/">
+<link rel="alternate" hreflang="x-default" href="https://nasiya-kalkulyator.github.io/">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nasiya kalkulyator — nasiyaning haqiqiy narxi">
 <meta property="og:description" content="Qancha ortiqcha toʻlashingizni soʻmda koʻring. Переплата по рассрочке в сумах.">
 <meta property="og:url" content="https://nasiya-kalkulyator.github.io/">
+<meta property="og:image" content="https://nasiya-kalkulyator.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nasiya kalkulyator", "alternateName": ["Nasiya kalkulyatori", "Калькулятор рассрочки"], "url": "https://nasiya-kalkulyator.github.io/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": ["uz", "ru", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UZS"}}</script>
 <meta name="theme-color" content="#1b45c9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -98,8 +108,8 @@ input:focus{border-color:var(--blue)}
 .stats b{display:block;font-size:clamp(24px,4vw,30px);font-weight:800;margin-top:2px}
 .stats .hot{background:var(--acc);color:#101418}.stats .hot span{color:#3a3a2a}
 .res{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px)}
-.verdict{font-size:clamp(24px,4vw,34px)}
-.verdict em{font-style:normal;background:var(--acc);color:#101418;padding:0 6px;border-radius:6px}
+.verdict{font-size:clamp(24px,4vw,34px);line-height:1.25}
+.verdict em{font-style:normal;white-space:nowrap;background:var(--acc);color:#101418;padding:0 6px;border-radius:6px}
 .sub{color:var(--mute);margin:10px 0 0;max-width:62ch}
 .bars{margin-top:26px;display:grid;gap:16px}
 .row .nm{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-bottom:6px;flex-wrap:wrap}
@@ -134,33 +144,48 @@ footer{padding:10px 0 40px;font-size:16px;color:var(--mute)}
   <p class="help" id="help" data-t="help">Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.</p>
  </section>
 </main>
+<style>
+.faq{padding-top:16px;padding-bottom:14px}
+.faq h2{font-size:21px;line-height:1.3;margin-top:26px}
+.faq p{margin:8px 0 0;max-width:66ch;color:var(--mute);font-size:17px}
+</style>
+<section class="wrap faq">
+ <h2 data-t="q1">Nasiya qanday hisoblanadi?</h2>
+ <p data-t="a1">Oylik toʻlovni oylar soniga koʻpaytiring va boshida bergan pulingizni qoʻshing — bu jami toʻlov. Undan mahsulotning naqd narxini ayirsangiz, ortiqcha toʻlov chiqadi. Masalan, narxi 6 000 000 soʻm boʻlgan telefonni 12 oyga 650 000 soʻmdan olsangiz, jami 7 800 000 soʻm toʻlaysiz, yaʼni 1 800 000 soʻm ortiqcha.</p>
+ <h2 data-t="q2">“Foizsiz” nasiya rostdan ham foizsizmi?</h2>
+ <p data-t="a2">Doʻkondan naqd narxini ham soʻrang va shu yerga kiriting. Jami toʻlov naqd narxdan koʻp chiqsa, farqini siz toʻlayapsiz — “foizsiz” deyilgan boʻlsa ham.</p>
+ <h2 data-t="q3">Raqamlarim qayerda saqlanadi?</h2>
+ <p data-t="a3">Faqat oʻz telefoningiz yoki kompyuteringizda. Kalkulyator bepul, roʻyxatdan oʻtish shart emas.</p>
+</section>
 <footer class="wrap" data-t="foot">Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.</footer>
+
+<nav class="wrap" style="padding-bottom:40px;margin-top:14px;font-size:16px"><a href="/" lang="uz" style="color:inherit">Nasiya kalkulyator</a> · <a href="/ru/" lang="ru" style="color:inherit">Калькулятор рассрочки</a></nav>
 
 <script>
 {
 const T={
-uz:{h1:"Nasiyaning haqiqiy narxini biling",lead:"Narx, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻrasiz.",sample:"Namuna raqamlar — oʻzingiznikini kiriting.",kPrice:"Mahsulot narxi",kOver:"Ortiqcha toʻlov",help:"Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.",foot:"Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.",
+uz:{q1:"Nasiya qanday hisoblanadi?",a1:"Oylik toʻlovni oylar soniga koʻpaytiring va boshida bergan pulingizni qoʻshing — bu jami toʻlov. Undan mahsulotning naqd narxini ayirsangiz, ortiqcha toʻlov chiqadi. Masalan, narxi 6 000 000 soʻm boʻlgan telefonni 12 oyga 650 000 soʻmdan olsangiz, jami 7 800 000 soʻm toʻlaysiz, yaʼni 1 800 000 soʻm ortiqcha.",q2:"“Foizsiz” nasiya rostdan ham foizsizmi?",a2:"Doʻkondan naqd narxini ham soʻrang va shu yerga kiriting. Jami toʻlov naqd narxdan koʻp chiqsa, farqini siz toʻlayapsiz — “foizsiz” deyilgan boʻlsa ham.",q3:"Raqamlarim qayerda saqlanadi?",a3:"Faqat oʻz telefoningiz yoki kompyuteringizda. Kalkulyator bepul, roʻyxatdan oʻtish shart emas.",h1:"Nasiyaning haqiqiy narxini biling",lead:"Narx, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻrasiz.",sample:"Namuna raqamlar — oʻzingiznikini kiriting.",kPrice:"Mahsulot narxi",kOver:"Ortiqcha toʻlov",help:"Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.",foot:"Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.",
 name:"Taklif nomi",price:"Mahsulot qancha turadi?",down:"Boshida qancha toʻlaysiz?",months:"Necha oyga?",monthly:"Har oy qancha toʻlaysiz?",more:"Batafsil",less:"Yopish",ph:["masalan, 6 000 000","agar yoʻq boʻlsa — 0","masalan, 12","masalan, 650 000"],oy:"oy",som:"soʻm",total:"Jami toʻlaysiz",over:"Ortiqcha toʻlov",rate:"Haqiqiy yillik foiz",per:"Har 1 mln soʻm uchun ortiqcha",add:"+ Boshqa taklif bilan solishtirish",clear:"Tozalash",downBad:"Boshida toʻlanadigan pul mahsulot narxidan kam boʻlishi kerak.",del:"Oʻchirish",offer:"Taklif",free:"foizsiz",
 one:(n,o)=>`Siz <em>${o} soʻm</em> ortiqcha toʻlaysiz`,
 oneSub:(n,t,p)=>`Mahsulot narxi ${p} soʻm, lekin jami ${t} soʻm toʻlaysiz.`,
 best:(n,d)=>`${n} eng arzon: <em>${d} soʻm</em> tejaysiz`,
 bestSub:(n,w)=>`Eng qimmat taklif (${w}) bilan solishtirganda. Jami eng kam pul toʻlanadigan taklif tanlandi.`,negH:"Raqamlarni tekshiring",neg:"Jami toʻlov mahsulot narxidan kam chiqdi — raqamlardan birida xato bor.",
 tie:"Takliflar bir xil narxda",empty:"Raqamlarni kiriting",emptySub:"Narx, muddat va oylik toʻlovni yozing."},
-uzc:{h1:"Насиянинг ҳақиқий нархини билинг",lead:"Нарх, муддат ва ойлик тўловни киритинг — қанча ортиқча тўлашингизни сўмда кўрасиз.",sample:"Намуна рақамлар — ўзингизникини киритинг.",kPrice:"Маҳсулот нархи",kOver:"Ортиқча тўлов",help:"Ҳақиқий йиллик фоиз — дўкон айтган фоиз эмас, балки ойлик тўловларингиздан ҳисобланган фоиз. Уни бошқа таклифлар билан солиштириш учун ишлатинг.",foot:"Ҳисоб-китоб тахминий: суғурта, комиссия ва кечикиш жарималари киритилмаган.",
+uzc:{q1:"Насия қандай ҳисобланади?",a1:"Ойлик тўловни ойлар сонига кўпайтиринг ва бошида берган пулингизни қўшинг — бу жами тўлов. Ундан маҳсулотнинг нақд нархини айирсангиз, ортиқча тўлов чиқади. Масалан, нархи 6 000 000 сўм бўлган телефонни 12 ойга 650 000 сўмдан олсангиз, жами 7 800 000 сўм тўлайсиз, яъни 1 800 000 сўм ортиқча.",q2:"“Фоизсиз” насия ростдан ҳам фоизсизми?",a2:"Дўкондан нақд нархини ҳам сўранг ва шу ерга киритинг. Жами тўлов нақд нархдан кўп чиқса, фарқини сиз тўлаяпсиз — “фоизсиз” дейилган бўлса ҳам.",q3:"Рақамларим қаерда сақланади?",a3:"Фақат ўз телефонингиз ёки компьютерингизда. Калькулятор бепул, рўйхатдан ўтиш шарт эмас.",h1:"Насиянинг ҳақиқий нархини билинг",lead:"Нарх, муддат ва ойлик тўловни киритинг — қанча ортиқча тўлашингизни сўмда кўрасиз.",sample:"Намуна рақамлар — ўзингизникини киритинг.",kPrice:"Маҳсулот нархи",kOver:"Ортиқча тўлов",help:"Ҳақиқий йиллик фоиз — дўкон айтган фоиз эмас, балки ойлик тўловларингиздан ҳисобланган фоиз. Уни бошқа таклифлар билан солиштириш учун ишлатинг.",foot:"Ҳисоб-китоб тахминий: суғурта, комиссия ва кечикиш жарималари киритилмаган.",
 name:"Таклиф номи",price:"Маҳсулот қанча туради?",down:"Бошида қанча тўлайсиз?",months:"Неча ойга?",monthly:"Ҳар ой қанча тўлайсиз?",more:"Батафсил",less:"Ёпиш",ph:["масалан, 6 000 000","агар йўқ бўлса — 0","масалан, 12","масалан, 650 000"],oy:"ой",som:"сўм",total:"Жами тўлайсиз",over:"Ортиқча тўлов",rate:"Ҳақиқий йиллик фоиз",per:"Ҳар 1 млн сўм учун ортиқча",add:"+ Бошқа таклиф билан солиштириш",clear:"Тозалаш",downBad:"Бошида тўланадиган пул маҳсулот нархидан кам бўлиши керак.",del:"Ўчириш",offer:"Таклиф",free:"фоизсиз",
 one:(n,o)=>`Сиз <em>${o} сўм</em> ортиқча тўлайсиз`,
 oneSub:(n,t,p)=>`Маҳсулот нархи ${p} сўм, лекин жами ${t} сўм тўлайсиз.`,
 best:(n,d)=>`${n} энг арзон: <em>${d} сўм</em> тежайсиз`,
 bestSub:(n,w)=>`Энг қиммат таклиф (${w}) билан солиштирганда. Жами энг кам пул тўланадиган таклиф танланди.`,negH:"Рақамларни текширинг",neg:"Жами тўлов маҳсулот нархидан кам чиқди — рақамлардан бирида хато бор.",
 tie:"Таклифлар бир хил нархда",empty:"Рақамларни киритинг",emptySub:"Нарх, муддат ва ойлик тўловни ёзинг."},
-ru:{h1:"Узнайте настоящую цену рассрочки",lead:"Введите цену, срок и ежемесячный платёж — увидите переплату в сумах.",sample:"Пример — введите свои цифры.",kPrice:"Цена товара",kOver:"Переплата",help:"Реальная годовая ставка — не та, что называет магазин, а рассчитанная по вашим ежемесячным платежам. Используйте её, чтобы сравнивать предложения.",foot:"Расчёт приблизительный: страховка, комиссии и штрафы за просрочку не учтены.",
+ru:{q1:"Как посчитать рассрочку?",a1:"Умножьте ежемесячный платёж на число месяцев и прибавьте первый взнос — это общая сумма. Вычтите из неё цену товара за наличные, и получится переплата. Например, телефон за 6 000 000 сум на 12 месяцев по 650 000 сум обойдётся в 7 800 000 сум, то есть переплата — 1 800 000 сум.",q2:"Рассрочка «без процентов» — правда без процентов?",a2:"Спросите в магазине цену за наличные и введите её здесь. Если общая сумма выходит больше, разницу платите вы, даже если рассрочку назвали беспроцентной.",q3:"Где хранятся мои цифры?",a3:"Только на вашем телефоне или компьютере. Калькулятор бесплатный, регистрация не нужна.",h1:"Узнайте настоящую цену рассрочки",lead:"Введите цену, срок и ежемесячный платёж — увидите переплату в сумах.",sample:"Пример — введите свои цифры.",kPrice:"Цена товара",kOver:"Переплата",help:"Реальная годовая ставка — не та, что называет магазин, а рассчитанная по вашим ежемесячным платежам. Используйте её, чтобы сравнивать предложения.",foot:"Расчёт приблизительный: страховка, комиссии и штрафы за просрочку не учтены.",
 name:"Название",price:"Сколько стоит товар?",down:"Сколько платите сразу?",months:"На сколько месяцев?",monthly:"Сколько платите каждый месяц?",more:"Подробнее",less:"Скрыть",ph:["например, 6 000 000","если нет — 0","например, 12","например, 650 000"],oy:"мес",som:"сум",total:"Всего заплатите",over:"Переплата",rate:"Реальная годовая ставка",per:"Переплата на каждый 1 млн сум",add:"+ Сравнить с другим предложением",clear:"Очистить",downBad:"Первый платёж должен быть меньше цены товара.",del:"Удалить",offer:"Предложение",free:"без процентов",
 one:(n,o)=>`Вы переплатите <em>${o} сум</em>`,
 oneSub:(n,t,p)=>`Товар стоит ${p} сум, а заплатите вы ${t} сум.`,
 best:(n,d)=>`${n} — выгоднее всего: экономия <em>${d} сум</em>`,
 bestSub:(n,w)=>`По сравнению с самым дорогим вариантом (${w}). Выбрано предложение, по которому вы заплатите меньше всего.`,negH:"Проверьте цифры",neg:"Сумма платежей получилась меньше цены товара — где-то ошибка в цифрах.",
 tie:"Предложения стоят одинаково",empty:"Введите цифры",emptySub:"Укажите цену, срок и ежемесячный платёж."},
-en:{h1:"See the real cost of an installment plan",lead:"Enter the price, term and monthly payment to see how much extra you pay in so'm.",sample:"Sample numbers — enter your own.",kPrice:"Product price",kOver:"Overpayment",help:"The real yearly rate is not the rate the shop advertises; it is worked out from your actual monthly payments. Use it to compare offers.",foot:"Estimate only: insurance, fees and late-payment fines are not included.",
+en:{q1:"How is an installment plan calculated?",a1:"Multiply the monthly payment by the number of months and add what you paid upfront: that is the total. Subtract the cash price and you get the overpayment. For example, a phone that costs 6 000 000 so'm, paid over 12 months at 650 000 so'm, comes to 7 800 000 so'm, so you overpay 1 800 000 so'm.",q2:"Is an “interest-free” plan really free?",a2:"Ask the shop for the cash price too and enter it here. If the total comes out higher, you are paying the difference, even if the plan is called interest-free.",q3:"Where are my numbers kept?",a3:"Only on your own phone or computer. The calculator is free and needs no sign-up.",h1:"See the real cost of an installment plan",lead:"Enter the price, term and monthly payment to see how much extra you pay in so'm.",sample:"Sample numbers — enter your own.",kPrice:"Product price",kOver:"Overpayment",help:"The real yearly rate is not the rate the shop advertises; it is worked out from your actual monthly payments. Use it to compare offers.",foot:"Estimate only: insurance, fees and late-payment fines are not included.",
 name:"Offer name",price:"How much does it cost?",down:"How much do you pay upfront?",months:"For how many months?",monthly:"How much do you pay each month?",more:"More details",less:"Hide",ph:["e.g. 6 000 000","if none — 0","e.g. 12","e.g. 650 000"],oy:"mo",som:"so'm",total:"You pay in total",over:"Overpayment",rate:"Real yearly rate",per:"Extra per 1 mln so'm",add:"+ Compare with another offer",clear:"Clear",downBad:"The upfront payment should be less than the price.",del:"Remove",offer:"Offer",free:"interest-free",
 one:(n,o)=>`You overpay <em>${o} so'm</em>`,
 oneSub:(n,t,p)=>`The product costs ${p} so'm, but you pay ${t} so'm in total.`,
@@ -248,7 +273,7 @@ $("#add").addEventListener("click",()=>{st.offers.push({n:"",p:st.offers[0].p||0
 $("#clear").addEventListener("click",()=>{st.offers=[{n:"",p:0,d:0,m:0,pm:0}];st.edited=true;st.more=false;save();cards();$("#p0").focus()});
 $("#offers").addEventListener("click",e=>{
  const d=e.target.closest("[data-del]");if(d){st.offers.splice(+d.dataset.del,1);save();cards()}});
-lang(st.lang);
+lang(location.pathname.startsWith("/ru")?"ru":st.lang);
 }
 </script>
 </body>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nasiya-kalkulyator.github.io/sitemap.xml
