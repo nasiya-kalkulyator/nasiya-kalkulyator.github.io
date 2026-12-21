@@ -200,7 +200,9 @@ const fmt=x=>Math.round(x).toLocaleString("ru-RU").replace(/ |,/g," ");
 const num=s=>+String(s).replace(/[^\d.]/g,"")||0;
 let st={lang:"uz",offers:SAMPLE.map(o=>({...o})),edited:false};
 try{const s=JSON.parse(localStorage.getItem("nasiya-sodda")||"null");if(s&&s.offers&&s.offers.length)st=s.edited?s:{...st,lang:s.lang||"uz"}}catch(e){}
-const save=()=>{try{localStorage.setItem("nasiya-sodda",JSON.stringify(st))}catch(e){}};
+/* /ru/ always opens in Russian and leaves the main page's saved language alone */
+const RU=location.pathname.startsWith("/ru"),keep=st.lang;
+const save=()=>{try{localStorage.setItem("nasiya-sodda",JSON.stringify(RU?{...st,lang:keep}:st))}catch(e){}};
 
 function calc(o){
  const L=o.p-o.d,n=o.m,M=o.pm,total=o.d+n*M,over=total-o.p;
@@ -273,7 +275,7 @@ $("#add").addEventListener("click",()=>{st.offers.push({n:"",p:st.offers[0].p||0
 $("#clear").addEventListener("click",()=>{st.offers=[{n:"",p:0,d:0,m:0,pm:0}];st.edited=true;st.more=false;save();cards();$("#p0").focus()});
 $("#offers").addEventListener("click",e=>{
  const d=e.target.closest("[data-del]");if(d){st.offers.splice(+d.dataset.del,1);save();cards()}});
-lang(location.pathname.startsWith("/ru")?"ru":st.lang);
+lang(RU?"ru":st.lang);
 }
 </script>
 </body>
