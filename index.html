@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nasiya kalkulyator — nasiya va muddatli toʻlovni hisoblash</title>
-<meta name="claude:search" content="A simple, large-text installment plan calculator in Uzbek (Latin and Cyrillic), Russian and English. You enter the price, down payment, number of months and monthly payment for up to three offers and see the total cost, the overpayment in so'm and the real yearly rate, side by side. Clean blue and white layout with comparison bars. Also called a nasiya or rassrochka calculator.">
+<meta name="claude:search" content="A simple, large-text installment plan calculator in Uzbek (Latin and Cyrillic), Russian and English. You enter the price, down payment, number of months and monthly payment for up to three offers and see the total cost, the overpayment in so'm, how it compares with an average 12-month plan, and buttons to send the result on Telegram. Clean blue and white layout with comparison bars. Also called a nasiya or rassrochka calculator.">
 <meta name="description" content="Bepul nasiya kalkulyator: narx, boshlangʻich toʻlov, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻring.">
 <link rel="canonical" href="https://nasiya-kalkulyator.github.io/">
 <link rel="alternate" hreflang="uz" href="https://nasiya-kalkulyator.github.io/">
@@ -21,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nasiya kalkulyator", "alternateName": ["Nasiya kalkulyatori", "Калькулятор рассрочки"], "url": "https://nasiya-kalkulyator.github.io/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": ["uz", "ru", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UZS"}}</script>
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1b45c9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -61,6 +62,7 @@ header p{margin:12px 0 0;max-width:58ch;opacity:.88;font-size:17px}
    <div class="langs" role="group" aria-label="Language"><button data-l="uz">UZ</button><button data-l="uzc">ЎЗ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div>
   <h1 data-t="h1">Nasiyaning haqiqiy narxini biling</h1>
   <p data-t="lead">Narx, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻrasiz.</p>
+  <p class="free3" data-t="free3">Bepul, reklamasiz, roʻyxatdan oʻtmasdan</p>
  </div>
 </header>
 
@@ -102,12 +104,33 @@ input:focus{border-color:var(--blue)}
  </div>
 
 <style>
+.quick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#101418}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,56px)) minmax(0,1fr);gap:8px}
+.quick button{border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:19px;font-weight:800;min-height:56px;padding:0}
+.big{background:var(--blue);color:#fff;border-radius:18px;padding:22px 20px}
+.big .verdict{font-size:clamp(28px,4.4vw,42px);line-height:1.16}
+.big .verdict em{display:inline-block;margin:4px 0;line-height:1.15}
+.big .sub{color:#fff;opacity:.92}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:20px}
+.tiles.n12{max-width:520px}
+.tiles i{display:grid;place-items:center;height:44px;border-radius:10px;font-style:normal;font-weight:800;font-size:16px;color:#fff;background:rgba(255,255,255,.18)}
+.tiles i.x{background:var(--acc);color:#101418}
+.big .cap{margin:12px 0 0;font-size:18px;font-weight:800;line-height:1.35}
+dialog{border:0;border-radius:22px;padding:16px;background:var(--card);color:var(--ink);width:min(92vw,380px);max-height:94dvh}
+dialog::backdrop{background:rgba(8,12,30,.7)}
+dialog img{display:block;width:100%;max-height:62dvh;object-fit:contain;border-radius:14px}
+dialog .share{margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.quick button,.share a,.share button{transition:transform .12s}.quick button:active,.share a:active,.share button:active{transform:scale(.96)}}
+.inc{margin-top:16px}.inc label{margin-top:0}.inc small{display:block;margin-top:6px;font-size:14px;color:var(--mute)}.inc p{margin:10px 0 0;font-size:17px}.inc p:empty{display:none}.inc p.warnt{font-weight:700;color:light-dark(#b8321d,#ff7a63)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
 .stats div{background:var(--bg);border-radius:14px;padding:14px 16px}
 .stats span{display:block;font-size:16px;color:var(--mute);font-weight:700}
 .stats b{display:block;font-size:clamp(24px,4vw,30px);font-weight:800;margin-top:2px}
 .stats .hot{background:var(--acc);color:#101418}.stats .hot span{color:#3a3a2a}
-.res{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px)}
+.res{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(10px,1.6vw,16px)}
+.res>:not(.big){margin-inline:clamp(8px,1.6vw,16px)}
+.res>table{width:calc(100% - 2*clamp(8px,1.6vw,16px))}
+.res>.stats:empty,.res>.bars:empty{display:none}
 .verdict{font-size:clamp(24px,4vw,34px);line-height:1.25}
 .verdict em{font-style:normal;white-space:nowrap;background:var(--acc);color:#101418;padding:0 6px;border-radius:6px}
 .sub{color:var(--mute);margin:10px 0 0;max-width:62ch}
@@ -128,22 +151,54 @@ td.win{font-weight:800;color:var(--blue)}
 :root[data-theme=dark] .more{color:#8fa8ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .more{color:#8fa8ff}}
 .clear{margin-top:6px}
+.hint{margin:6px 2px 0;font-size:16px;line-height:1.4;font-weight:700;color:light-dark(#b8321d,#ff7a63)}
+@supports not (color:light-dark(#000,#fff)){.hint{color:#b8321d}@media (prefers-color-scheme:dark){.hint{color:#ff7a63}}}
+.hint:empty{display:none}
+.fix{display:block;margin-top:8px;border:0;border-radius:12px;background:var(--acc);color:#101418;font-weight:800;font-size:16px;min-height:48px;padding:8px 16px}
+.avg{margin:20px 0 0;padding:14px 16px;border-radius:14px;background:var(--blue2);font-size:17px}
+.next li,.avg b{font-variant-numeric:tabular-nums}.avg b{white-space:nowrap}
+.avg small{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--mute)}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.share a,.share button{flex:1 1 150px;display:grid;place-items:center;min-height:54px;padding:8px 16px;border-radius:14px;font-weight:800;font-size:17px;text-align:center;text-decoration:none}
+.share a{background:var(--blue);color:#fff}
+.share button{border:2px solid var(--line);background:none;color:var(--ink)}
+.next{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.next h3{margin:0;font-size:20px;font-weight:800;line-height:1.3}
+.next{padding-bottom:12px}
+.next ul{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:8px;font-size:17px}
+.next button{vertical-align:top;border:0;background:none;padding:6px 0;color:inherit;font-weight:700;text-align:start;text-decoration:underline;text-underline-offset:4px}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px calc(8px + env(safe-area-inset-bottom));border:0;border-top:3px solid var(--acc);background:#1b45c9;color:#fff;font-size:16px;font-weight:700;text-align:start}
+.bar b{font-size:20px;font-weight:800;white-space:nowrap}
+@media(min-width:820px){.bar{display:none}}
+@media(max-width:600px){
+header{padding:14px 0 54px}header h1{margin-top:16px;font-size:27px}header p{display:none}header .free3{display:block;margin-top:8px;font-size:16px}
+.brand{display:none}.langs{width:100%}.langs button{flex:1}
+}
 .help{margin-top:22px;font-size:16px;color:var(--mute);max-width:70ch}
 footer{padding:10px 0 40px;font-size:16px;color:var(--mute)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-weight:800;font-size:16px}.stack td:first-child::before{display:none}}
 </style>
  <section class="res" aria-live="polite">
-  <h2 class="verdict" id="verdict"></h2>
-  <p class="sub" id="vsub"></p>
-  <div class="stats" id="stats"></div>
+  <div class="big">
+   <h2 class="verdict" id="verdict"></h2>
+   <p class="sub" id="vsub"></p>
+   <div class="tiles" id="tiles" aria-hidden="true" hidden></div>
+   <p class="cap" id="cap" hidden></p>
+  </div>
+  <p class="avg" id="avg" hidden></p>
+  <div class="share" id="share" hidden><a id="tg" target="_blank" rel="noopener"></a><button id="img"></button><button id="copy"></button></div>
   <div class="stats" id="extra" hidden></div>
+  <div class="inc" id="inc" hidden><label for="income" data-t="inc">Oylik daromadingiz (xohlasangiz)</label><div class="f"><input id="income" inputmode="numeric" autocomplete="off"><span data-t="som">soʻm</span></div><small data-t="incN">Hech qayerda saqlanmaydi.</small><p id="incOut" aria-live="polite"></p></div>
   <button class="more" id="more" aria-expanded="false"></button>
   <div class="bars" id="bars"></div>
   <div class="key"><span><i style="background:var(--blue)"></i><span data-t="kPrice">Mahsulot narxi</span></span><span><i style="background:var(--over)"></i><span data-t="kOver">Ortiqcha toʻlov</span></span></div>
   <table class="stack"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
   <p class="help" id="help" data-t="help">Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.</p>
+  <div class="next" id="next" hidden></div>
  </section>
 </main>
+<button class="bar" id="bar" hidden></button>
+<dialog id="dlg"><img id="pic" alt=""><div class="share"><button id="send" hidden></button><a id="dl" download="nasiya.png"></a><button id="shut"></button></div></dialog>
 <style>
 .faq{padding-top:16px;padding-bottom:14px}
 .faq h2{font-size:21px;line-height:1.3;margin-top:26px}
@@ -155,7 +210,7 @@ footer{padding:10px 0 40px;font-size:16px;color:var(--mute)}
  <h2 data-t="q2">“Foizsiz” nasiya rostdan ham foizsizmi?</h2>
  <p data-t="a2">Doʻkondan naqd narxini ham soʻrang va shu yerga kiriting. Jami toʻlov naqd narxdan koʻp chiqsa, farqini siz toʻlayapsiz — “foizsiz” deyilgan boʻlsa ham.</p>
  <h2 data-t="q3">Raqamlarim qayerda saqlanadi?</h2>
- <p data-t="a3">Faqat oʻz telefoningiz yoki kompyuteringizda. Kalkulyator bepul, roʻyxatdan oʻtish shart emas.</p>
+ <p data-t="a3">Faqat oʻz telefoningiz yoki kompyuteringizda. Kalkulyator bepul, roʻyxatdan oʻtish shart emas. Natijani yuborsangiz, raqamlar havola ichida boradi. Sayt faqat tashriflarni sanaydi.</p>
 </section>
 <footer class="wrap" data-t="foot">Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.</footer>
 
@@ -164,51 +219,90 @@ footer{padding:10px 0 40px;font-size:16px;color:var(--mute)}
 <script>
 {
 const T={
-uz:{q1:"Nasiya qanday hisoblanadi?",a1:"Oylik toʻlovni oylar soniga koʻpaytiring va boshida bergan pulingizni qoʻshing — bu jami toʻlov. Undan mahsulotning naqd narxini ayirsangiz, ortiqcha toʻlov chiqadi. Masalan, narxi 6 000 000 soʻm boʻlgan telefonni 12 oyga 650 000 soʻmdan olsangiz, jami 7 800 000 soʻm toʻlaysiz, yaʼni 1 800 000 soʻm ortiqcha.",q2:"“Foizsiz” nasiya rostdan ham foizsizmi?",a2:"Doʻkondan naqd narxini ham soʻrang va shu yerga kiriting. Jami toʻlov naqd narxdan koʻp chiqsa, farqini siz toʻlayapsiz — “foizsiz” deyilgan boʻlsa ham.",q3:"Raqamlarim qayerda saqlanadi?",a3:"Faqat oʻz telefoningiz yoki kompyuteringizda. Kalkulyator bepul, roʻyxatdan oʻtish shart emas.",h1:"Nasiyaning haqiqiy narxini biling",lead:"Narx, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻrasiz.",sample:"Namuna raqamlar — oʻzingiznikini kiriting.",kPrice:"Mahsulot narxi",kOver:"Ortiqcha toʻlov",help:"Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.",foot:"Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.",
-name:"Taklif nomi",price:"Mahsulot qancha turadi?",down:"Boshida qancha toʻlaysiz?",months:"Necha oyga?",monthly:"Har oy qancha toʻlaysiz?",more:"Batafsil",less:"Yopish",ph:["masalan, 6 000 000","agar yoʻq boʻlsa — 0","masalan, 12","masalan, 650 000"],oy:"oy",som:"soʻm",total:"Jami toʻlaysiz",over:"Ortiqcha toʻlov",rate:"Haqiqiy yillik foiz",per:"Har 1 mln soʻm uchun ortiqcha",add:"+ Boshqa taklif bilan solishtirish",clear:"Tozalash",downBad:"Boshida toʻlanadigan pul mahsulot narxidan kam boʻlishi kerak.",del:"Oʻchirish",offer:"Taklif",free:"foizsiz",
+uz:{free3:"Bepul, reklamasiz, roʻyxatdan oʻtmasdan",inc:"Oylik daromadingiz (xohlasangiz)",incN:"Hech qayerda saqlanmaydi.",left:x=>`Toʻlovdan keyin har oy <b>${x} soʻm</b> qoladi.`,half:"Daromadingizning yarmidan koʻpi shu toʻlovga ketadi. Boshqa qarzingiz boʻlsa, ayniqsa ehtiyot boʻling.",notEnough:"Oylik toʻlov daromadingizdan katta.",
+tiles:(k,n)=>`${n} ta toʻlovdan taxminan ${k} tasi — faqat ustama`,mine:(o,p,t)=>`Nasiyaga olsam, ${o} soʻm ortiqcha toʻlar ekanman: ${p} oʻrniga ${t} soʻm. Siznikini ham tekshiring!`,img:"Rasm (Instagram uchun)",imgSave:"Rasmni saqlash",imgSend:"Rasmni yuborish",close:"Yopish",cCash:"Naqd narxi",cTotal:"Nasiyada",cOver:"Ortiqcha",cta:"Oʻzingiznikini hisoblang",
+share:"Telegramda yuborish",copy:"Nusxa olish",copied:"Nusxa olindi ✓",small:"Narx juda kichik. Nollarini ham yozing.",fix:x=>`${x} soʻm deb oʻzgartirish`,monthsBad:"Oylar soni 1 dan 60 gacha boʻlishi kerak.",pmBad:"Oylik toʻlov mahsulot narxidan kam boʻlishi kerak. Bu yerga jami summani emas, bir oylik toʻlovni yozing.",
+zero:"Yaxshi: <em>ortiqcha toʻlov yoʻq</em>",zeroSub:t=>`Jami ${t} soʻm toʻlaysiz. Yozgan narxingiz naqd narx ekanini doʻkondan soʻrab oling.`,
+avg:(a,d,k)=>`12 oylik nasiyada bunday xaridga oʻrtacha <b>${a} soʻm</b> ustama qoʻshiladi. `+(k?`Sizniki <b>${d} soʻm ${k<0?"kam":"koʻp"}</b>.`:"Sizniki shunga yaqin."),avgSrc:"Manba: Markaziy bank tahlili, iPhone 16 Pro Max narxlari, 2024-yil dekabr. Boshqa mahsulotlarda farq qilishi mumkin.",
+nextH:"Endi nima qilsa boʻladi?",n1:"Doʻkondan naqd narxini va chegirma bor-yoʻqligini soʻrang.",n2:"Boshqa doʻkonning taklifi bilan solishtiring.",n3:(m,k,s)=>`Shoshilinch boʻlmasa, har oy ${m} soʻmdan yigʻing: narx oʻzgarmasa, ${k} oyda naqd olasiz va ${s} soʻm tejaysiz.`,
+q1:"Nasiya qanday hisoblanadi?",a1:"Oylik toʻlovni oylar soniga koʻpaytiring va boshida bergan pulingizni qoʻshing — bu jami toʻlov. Undan mahsulotning naqd narxini ayirsangiz, ortiqcha toʻlov chiqadi. Masalan, narxi 6 000 000 soʻm boʻlgan telefonni 12 oyga 650 000 soʻmdan olsangiz, jami 7 800 000 soʻm toʻlaysiz, yaʼni 1 800 000 soʻm ortiqcha.",q2:"“Foizsiz” nasiya rostdan ham foizsizmi?",a2:"Doʻkondan naqd narxini ham soʻrang va shu yerga kiriting. Jami toʻlov naqd narxdan koʻp chiqsa, farqini siz toʻlayapsiz — “foizsiz” deyilgan boʻlsa ham.",q3:"Raqamlarim qayerda saqlanadi?",a3:"Faqat oʻz telefoningiz yoki kompyuteringizda. Kalkulyator bepul, roʻyxatdan oʻtish shart emas. Natijani yuborsangiz, raqamlar havola ichida boradi. Sayt faqat tashriflarni sanaydi.",h1:"Nasiyaning haqiqiy narxini biling",lead:"Narx, muddat va oylik toʻlovni kiriting — qancha ortiqcha toʻlashingizni soʻmda koʻrasiz.",sample:"Namuna raqamlar — oʻzingiznikini kiriting.",kPrice:"Mahsulot narxi",kOver:"Ortiqcha toʻlov",help:"Haqiqiy yillik foiz — doʻkon aytgan foiz emas, balki oylik toʻlovlaringizdan hisoblangan foiz. Uni boshqa takliflar bilan solishtirish uchun ishlating.",foot:"Hisob-kitob taxminiy: sugʻurta, komissiya va kechikish jarimalari kiritilmagan.",
+name:"Taklif nomi",price:"Mahsulot qancha turadi?",down:"Boshida qancha toʻlaysiz?",months:"Necha oyga?",monthly:"Har oy qancha toʻlaysiz?",more:"Batafsil",less:"Yopish",ph:["masalan, 3 000 000","agar yoʻq boʻlsa — 0","masalan, 12","masalan, 350 000"],oy:"oy",som:"soʻm",total:"Jami toʻlaysiz",over:"Ortiqcha toʻlov",rate:"Haqiqiy yillik foiz",per:"Har 1 mln soʻm uchun ortiqcha",add:"+ Boshqa taklif bilan solishtirish",clear:"Tozalash",downBad:"Boshida toʻlanadigan pul mahsulot narxidan kam boʻlishi kerak.",del:"Oʻchirish",offer:"Taklif",free:"foizsiz",
 one:(n,o)=>`Siz <em>${o} soʻm</em> ortiqcha toʻlaysiz`,
 oneSub:(n,t,p)=>`Mahsulot narxi ${p} soʻm, lekin jami ${t} soʻm toʻlaysiz.`,
 best:(n,d)=>`${n} eng arzon: <em>${d} soʻm</em> tejaysiz`,
 bestSub:(n,w)=>`Eng qimmat taklif (${w}) bilan solishtirganda. Jami eng kam pul toʻlanadigan taklif tanlandi.`,negH:"Raqamlarni tekshiring",neg:"Jami toʻlov mahsulot narxidan kam chiqdi — raqamlardan birida xato bor.",
 tie:"Takliflar bir xil narxda",empty:"Raqamlarni kiriting",emptySub:"Narx, muddat va oylik toʻlovni yozing."},
-uzc:{q1:"Насия қандай ҳисобланади?",a1:"Ойлик тўловни ойлар сонига кўпайтиринг ва бошида берган пулингизни қўшинг — бу жами тўлов. Ундан маҳсулотнинг нақд нархини айирсангиз, ортиқча тўлов чиқади. Масалан, нархи 6 000 000 сўм бўлган телефонни 12 ойга 650 000 сўмдан олсангиз, жами 7 800 000 сўм тўлайсиз, яъни 1 800 000 сўм ортиқча.",q2:"“Фоизсиз” насия ростдан ҳам фоизсизми?",a2:"Дўкондан нақд нархини ҳам сўранг ва шу ерга киритинг. Жами тўлов нақд нархдан кўп чиқса, фарқини сиз тўлаяпсиз — “фоизсиз” дейилган бўлса ҳам.",q3:"Рақамларим қаерда сақланади?",a3:"Фақат ўз телефонингиз ёки компьютерингизда. Калькулятор бепул, рўйхатдан ўтиш шарт эмас.",h1:"Насиянинг ҳақиқий нархини билинг",lead:"Нарх, муддат ва ойлик тўловни киритинг — қанча ортиқча тўлашингизни сўмда кўрасиз.",sample:"Намуна рақамлар — ўзингизникини киритинг.",kPrice:"Маҳсулот нархи",kOver:"Ортиқча тўлов",help:"Ҳақиқий йиллик фоиз — дўкон айтган фоиз эмас, балки ойлик тўловларингиздан ҳисобланган фоиз. Уни бошқа таклифлар билан солиштириш учун ишлатинг.",foot:"Ҳисоб-китоб тахминий: суғурта, комиссия ва кечикиш жарималари киритилмаган.",
-name:"Таклиф номи",price:"Маҳсулот қанча туради?",down:"Бошида қанча тўлайсиз?",months:"Неча ойга?",monthly:"Ҳар ой қанча тўлайсиз?",more:"Батафсил",less:"Ёпиш",ph:["масалан, 6 000 000","агар йўқ бўлса — 0","масалан, 12","масалан, 650 000"],oy:"ой",som:"сўм",total:"Жами тўлайсиз",over:"Ортиқча тўлов",rate:"Ҳақиқий йиллик фоиз",per:"Ҳар 1 млн сўм учун ортиқча",add:"+ Бошқа таклиф билан солиштириш",clear:"Тозалаш",downBad:"Бошида тўланадиган пул маҳсулот нархидан кам бўлиши керак.",del:"Ўчириш",offer:"Таклиф",free:"фоизсиз",
+uzc:{free3:"Бепул, рекламасиз, рўйхатдан ўтмасдан",inc:"Ойлик даромадингиз (хоҳласангиз)",incN:"Ҳеч қаерда сақланмайди.",left:x=>`Тўловдан кейин ҳар ой <b>${x} сўм</b> қолади.`,half:"Даромадингизнинг ярмидан кўпи шу тўловга кетади. Бошқа қарзингиз бўлса, айниқса эҳтиёт бўлинг.",notEnough:"Ойлик тўлов даромадингиздан катта.",
+tiles:(k,n)=>`${n} та тўловдан тахминан ${k} таси — фақат устама`,mine:(o,p,t)=>`Насияга олсам, ${o} сўм ортиқча тўлар эканман: ${p} ўрнига ${t} сўм. Сизникини ҳам текширинг!`,img:"Расм (Instagram учун)",imgSave:"Расмни сақлаш",imgSend:"Расмни юбориш",close:"Ёпиш",cCash:"Нақд нархи",cTotal:"Насияда",cOver:"Ортиқча",cta:"Ўзингизникини ҳисобланг",
+share:"Телеграмда юбориш",copy:"Нусха олиш",copied:"Нусха олинди ✓",small:"Нарх жуда кичик. Нолларини ҳам ёзинг.",fix:x=>`${x} сўм деб ўзгартириш`,monthsBad:"Ойлар сони 1 дан 60 гача бўлиши керак.",pmBad:"Ойлик тўлов маҳсулот нархидан кам бўлиши керак. Бу ерга жами суммани эмас, бир ойлик тўловни ёзинг.",
+zero:"Яхши: <em>ортиқча тўлов йўқ</em>",zeroSub:t=>`Жами ${t} сўм тўлайсиз. Ёзган нархингиз нақд нарх эканини дўкондан сўраб олинг.`,
+avg:(a,d,k)=>`12 ойлик насияда бундай харидга ўртача <b>${a} сўм</b> устама қўшилади. `+(k?`Сизники <b>${d} сўм ${k<0?"кам":"кўп"}</b>.`:"Сизники шунга яқин."),avgSrc:"Манба: Марказий банк таҳлили, iPhone 16 Pro Max нархлари, 2024 йил декабрь. Бошқа маҳсулотларда фарқ қилиши мумкин.",
+nextH:"Энди нима қилса бўлади?",n1:"Дўкондан нақд нархини ва чегирма бор-йўқлигини сўранг.",n2:"Бошқа дўконнинг таклифи билан солиштиринг.",n3:(m,k,s)=>`Шошилинч бўлмаса, ҳар ой ${m} сўмдан йиғинг: нарх ўзгармаса, ${k} ойда нақд оласиз ва ${s} сўм тежайсиз.`,
+q1:"Насия қандай ҳисобланади?",a1:"Ойлик тўловни ойлар сонига кўпайтиринг ва бошида берган пулингизни қўшинг — бу жами тўлов. Ундан маҳсулотнинг нақд нархини айирсангиз, ортиқча тўлов чиқади. Масалан, нархи 6 000 000 сўм бўлган телефонни 12 ойга 650 000 сўмдан олсангиз, жами 7 800 000 сўм тўлайсиз, яъни 1 800 000 сўм ортиқча.",q2:"“Фоизсиз” насия ростдан ҳам фоизсизми?",a2:"Дўкондан нақд нархини ҳам сўранг ва шу ерга киритинг. Жами тўлов нақд нархдан кўп чиқса, фарқини сиз тўлаяпсиз — “фоизсиз” дейилган бўлса ҳам.",q3:"Рақамларим қаерда сақланади?",a3:"Фақат ўз телефонингиз ёки компьютерингизда. Калькулятор бепул, рўйхатдан ўтиш шарт эмас. Натижани юборсангиз, рақамлар ҳавола ичида боради. Сайт фақат ташрифларни санайди.",h1:"Насиянинг ҳақиқий нархини билинг",lead:"Нарх, муддат ва ойлик тўловни киритинг — қанча ортиқча тўлашингизни сўмда кўрасиз.",sample:"Намуна рақамлар — ўзингизникини киритинг.",kPrice:"Маҳсулот нархи",kOver:"Ортиқча тўлов",help:"Ҳақиқий йиллик фоиз — дўкон айтган фоиз эмас, балки ойлик тўловларингиздан ҳисобланган фоиз. Уни бошқа таклифлар билан солиштириш учун ишлатинг.",foot:"Ҳисоб-китоб тахминий: суғурта, комиссия ва кечикиш жарималари киритилмаган.",
+name:"Таклиф номи",price:"Маҳсулот қанча туради?",down:"Бошида қанча тўлайсиз?",months:"Неча ойга?",monthly:"Ҳар ой қанча тўлайсиз?",more:"Батафсил",less:"Ёпиш",ph:["масалан, 3 000 000","агар йўқ бўлса — 0","масалан, 12","масалан, 350 000"],oy:"ой",som:"сўм",total:"Жами тўлайсиз",over:"Ортиқча тўлов",rate:"Ҳақиқий йиллик фоиз",per:"Ҳар 1 млн сўм учун ортиқча",add:"+ Бошқа таклиф билан солиштириш",clear:"Тозалаш",downBad:"Бошида тўланадиган пул маҳсулот нархидан кам бўлиши керак.",del:"Ўчириш",offer:"Таклиф",free:"фоизсиз",
 one:(n,o)=>`Сиз <em>${o} сўм</em> ортиқча тўлайсиз`,
 oneSub:(n,t,p)=>`Маҳсулот нархи ${p} сўм, лекин жами ${t} сўм тўлайсиз.`,
 best:(n,d)=>`${n} энг арзон: <em>${d} сўм</em> тежайсиз`,
 bestSub:(n,w)=>`Энг қиммат таклиф (${w}) билан солиштирганда. Жами энг кам пул тўланадиган таклиф танланди.`,negH:"Рақамларни текширинг",neg:"Жами тўлов маҳсулот нархидан кам чиқди — рақамлардан бирида хато бор.",
 tie:"Таклифлар бир хил нархда",empty:"Рақамларни киритинг",emptySub:"Нарх, муддат ва ойлик тўловни ёзинг."},
-ru:{q1:"Как посчитать рассрочку?",a1:"Умножьте ежемесячный платёж на число месяцев и прибавьте первый взнос — это общая сумма. Вычтите из неё цену товара за наличные, и получится переплата. Например, телефон за 6 000 000 сум на 12 месяцев по 650 000 сум обойдётся в 7 800 000 сум, то есть переплата — 1 800 000 сум.",q2:"Рассрочка «без процентов» — правда без процентов?",a2:"Спросите в магазине цену за наличные и введите её здесь. Если общая сумма выходит больше, разницу платите вы, даже если рассрочку назвали беспроцентной.",q3:"Где хранятся мои цифры?",a3:"Только на вашем телефоне или компьютере. Калькулятор бесплатный, регистрация не нужна.",h1:"Узнайте настоящую цену рассрочки",lead:"Введите цену, срок и ежемесячный платёж — увидите переплату в сумах.",sample:"Пример — введите свои цифры.",kPrice:"Цена товара",kOver:"Переплата",help:"Реальная годовая ставка — не та, что называет магазин, а рассчитанная по вашим ежемесячным платежам. Используйте её, чтобы сравнивать предложения.",foot:"Расчёт приблизительный: страховка, комиссии и штрафы за просрочку не учтены.",
-name:"Название",price:"Сколько стоит товар?",down:"Сколько платите сразу?",months:"На сколько месяцев?",monthly:"Сколько платите каждый месяц?",more:"Подробнее",less:"Скрыть",ph:["например, 6 000 000","если нет — 0","например, 12","например, 650 000"],oy:"мес",som:"сум",total:"Всего заплатите",over:"Переплата",rate:"Реальная годовая ставка",per:"Переплата на каждый 1 млн сум",add:"+ Сравнить с другим предложением",clear:"Очистить",downBad:"Первый платёж должен быть меньше цены товара.",del:"Удалить",offer:"Предложение",free:"без процентов",
+ru:{free3:"Бесплатно, без рекламы и регистрации",inc:"Ваш доход в месяц (по желанию)",incN:"Нигде не сохраняется.",left:x=>`После платежа каждый месяц остаётся <b>${x} сум</b>.`,half:"На этот платёж уйдёт больше половины дохода. Будьте особенно осторожны, если есть другие долги.",notEnough:"Платёж больше вашего дохода.",
+tiles:(k,n)=>`Примерно ${k} из ${n} платежей — чистая переплата`,mine:(o,p,t)=>`Рассрочка обойдётся мне на ${o} сум дороже: ${t} вместо ${p} сум. Проверьте свою!`,img:"Картинка для Instagram",imgSave:"Сохранить картинку",imgSend:"Отправить картинку",close:"Закрыть",cCash:"За наличные",cTotal:"В рассрочку",cOver:"Переплата",cta:"Посчитайте свою",
+share:"Отправить в Telegram",copy:"Скопировать",copied:"Скопировано ✓",small:"Цена слишком маленькая. Напишите её со всеми нулями.",fix:x=>`Исправить на ${x} сум`,monthsBad:"Срок должен быть от 1 до 60 месяцев.",pmBad:"Платёж в месяц должен быть меньше цены товара. Впишите платёж за один месяц, а не всю сумму.",
+zero:"Хорошо: <em>переплаты нет</em>",zeroSub:t=>`Всего заплатите ${t} сум. Уточните в магазине, что вы ввели именно цену за наличные.`,
+avg:(a,d,k)=>`При рассрочке на 12 месяцев к такой покупке в среднем добавляют <b>${a} сум</b>. `+(k?`У вас на <b>${d} сум ${k<0?"меньше":"больше"}</b>.`:"У вас примерно столько же."),avgSrc:"Источник: обзор Центрального банка, цены на iPhone 16 Pro Max, декабрь 2024. По другим товарам может отличаться.",
+nextH:"Что можно сделать?",n1:"Спросите в магазине цену за наличные и есть ли скидка.",n2:"Сравните с предложением другого магазина.",n3:(m,k,s)=>`Если не срочно, откладывайте по ${m} сум в месяц: если цена не изменится, купите за наличные через ${k} мес. и сэкономите ${s} сум.`,
+q1:"Как посчитать рассрочку?",a1:"Умножьте ежемесячный платёж на число месяцев и прибавьте первый взнос — это общая сумма. Вычтите из неё цену товара за наличные, и получится переплата. Например, телефон за 6 000 000 сум на 12 месяцев по 650 000 сум обойдётся в 7 800 000 сум, то есть переплата — 1 800 000 сум.",q2:"Рассрочка «без процентов» — правда без процентов?",a2:"Спросите в магазине цену за наличные и введите её здесь. Если общая сумма выходит больше, разницу платите вы, даже если рассрочку назвали беспроцентной.",q3:"Где хранятся мои цифры?",a3:"Только на вашем телефоне или компьютере. Калькулятор бесплатный, регистрация не нужна. Если отправите результат, цифры будут внутри ссылки. Сайт считает только посещения.",h1:"Узнайте настоящую цену рассрочки",lead:"Введите цену, срок и ежемесячный платёж — увидите переплату в сумах.",sample:"Пример — введите свои цифры.",kPrice:"Цена товара",kOver:"Переплата",help:"Реальная годовая ставка — не та, что называет магазин, а рассчитанная по вашим ежемесячным платежам. Используйте её, чтобы сравнивать предложения.",foot:"Расчёт приблизительный: страховка, комиссии и штрафы за просрочку не учтены.",
+name:"Название",price:"Сколько стоит товар?",down:"Сколько платите сразу?",months:"На сколько месяцев?",monthly:"Сколько платите каждый месяц?",more:"Подробнее",less:"Скрыть",ph:["например, 3 000 000","если нет — 0","например, 12","например, 350 000"],oy:"мес",som:"сум",total:"Всего заплатите",over:"Переплата",rate:"Реальная годовая ставка",per:"Переплата на каждый 1 млн сум",add:"+ Сравнить с другим предложением",clear:"Очистить",downBad:"Первый платёж должен быть меньше цены товара.",del:"Удалить",offer:"Предложение",free:"без процентов",
 one:(n,o)=>`Вы переплатите <em>${o} сум</em>`,
 oneSub:(n,t,p)=>`Товар стоит ${p} сум, а заплатите вы ${t} сум.`,
 best:(n,d)=>`${n} — выгоднее всего: экономия <em>${d} сум</em>`,
 bestSub:(n,w)=>`По сравнению с самым дорогим вариантом (${w}). Выбрано предложение, по которому вы заплатите меньше всего.`,negH:"Проверьте цифры",neg:"Сумма платежей получилась меньше цены товара — где-то ошибка в цифрах.",
 tie:"Предложения стоят одинаково",empty:"Введите цифры",emptySub:"Укажите цену, срок и ежемесячный платёж."},
-en:{q1:"How is an installment plan calculated?",a1:"Multiply the monthly payment by the number of months and add what you paid upfront: that is the total. Subtract the cash price and you get the overpayment. For example, a phone that costs 6 000 000 so'm, paid over 12 months at 650 000 so'm, comes to 7 800 000 so'm, so you overpay 1 800 000 so'm.",q2:"Is an “interest-free” plan really free?",a2:"Ask the shop for the cash price too and enter it here. If the total comes out higher, you are paying the difference, even if the plan is called interest-free.",q3:"Where are my numbers kept?",a3:"Only on your own phone or computer. The calculator is free and needs no sign-up.",h1:"See the real cost of an installment plan",lead:"Enter the price, term and monthly payment to see how much extra you pay in so'm.",sample:"Sample numbers — enter your own.",kPrice:"Product price",kOver:"Overpayment",help:"The real yearly rate is not the rate the shop advertises; it is worked out from your actual monthly payments. Use it to compare offers.",foot:"Estimate only: insurance, fees and late-payment fines are not included.",
-name:"Offer name",price:"How much does it cost?",down:"How much do you pay upfront?",months:"For how many months?",monthly:"How much do you pay each month?",more:"More details",less:"Hide",ph:["e.g. 6 000 000","if none — 0","e.g. 12","e.g. 650 000"],oy:"mo",som:"so'm",total:"You pay in total",over:"Overpayment",rate:"Real yearly rate",per:"Extra per 1 mln so'm",add:"+ Compare with another offer",clear:"Clear",downBad:"The upfront payment should be less than the price.",del:"Remove",offer:"Offer",free:"interest-free",
+en:{free3:"Free, no ads, no sign-up",inc:"Your monthly income (optional)",incN:"It isn't saved anywhere.",left:x=>`After the payment you have <b>${x} so'm</b> left each month.`,half:"More than half of your income goes to this payment. Take extra care if you have other debts.",notEnough:"The payment is bigger than your income.",
+tiles:(k,n)=>`About ${k} of your ${n} payments are pure markup`,mine:(o,p,t)=>`On installments I'd overpay ${o} so'm: ${t} instead of ${p} so'm. Check yours!`,img:"Image for Instagram",imgSave:"Save image",imgSend:"Share image",close:"Close",cCash:"Cash price",cTotal:"Installments",cOver:"Extra",cta:"Check your own",
+share:"Send on Telegram",copy:"Copy",copied:"Copied ✓",small:"The price looks too small. Include all the zeros.",fix:x=>`Change to ${x} so'm`,monthsBad:"The term should be between 1 and 60 months.",pmBad:"The monthly payment should be less than the price. Enter one month's payment, not the total.",
+zero:"Good: <em>no overpayment</em>",zeroSub:t=>`You pay ${t} so'm in total. Ask the shop to confirm that the price you entered is the cash price.`,
+avg:(a,d,k)=>`On a 12-month plan, shops add about <b>${a} so'm</b> on average to a purchase like this. `+(k?`Yours is <b>${d} so'm ${k<0?"less":"more"}</b>.`:"Yours is about the same."),avgSrc:"Source: Central Bank review, iPhone 16 Pro Max prices, December 2024. Other products may differ.",
+nextH:"What can you do now?",n1:"Ask the shop for the cash price and any discount.",n2:"Compare with another shop's offer.",n3:(m,k,s)=>`If it isn't urgent, save ${m} so'm a month: if the price holds, you can pay cash in ${k} months and save ${s} so'm.`,
+q1:"How is an installment plan calculated?",a1:"Multiply the monthly payment by the number of months and add what you paid upfront: that is the total. Subtract the cash price and you get the overpayment. For example, a phone that costs 6 000 000 so'm, paid over 12 months at 650 000 so'm, comes to 7 800 000 so'm, so you overpay 1 800 000 so'm.",q2:"Is an “interest-free” plan really free?",a2:"Ask the shop for the cash price too and enter it here. If the total comes out higher, you are paying the difference, even if the plan is called interest-free.",q3:"Where are my numbers kept?",a3:"Only on your own phone or computer. The calculator is free and needs no sign-up. If you send your result, the numbers travel inside the link. The site only counts visits.",h1:"See the real cost of an installment plan",lead:"Enter the price, term and monthly payment to see how much extra you pay in so'm.",sample:"Sample numbers — enter your own.",kPrice:"Product price",kOver:"Overpayment",help:"The real yearly rate is not the rate the shop advertises; it is worked out from your actual monthly payments. Use it to compare offers.",foot:"Estimate only: insurance, fees and late-payment fines are not included.",
+name:"Offer name",price:"How much does it cost?",down:"How much do you pay upfront?",months:"For how many months?",monthly:"How much do you pay each month?",more:"More details",less:"Hide",ph:["e.g. 3 000 000","if none — 0","e.g. 12","e.g. 350 000"],oy:"mo",som:"so'm",total:"You pay in total",over:"Overpayment",rate:"Real yearly rate",per:"Extra per 1 mln so'm",add:"+ Compare with another offer",clear:"Clear",downBad:"The upfront payment should be less than the price.",del:"Remove",offer:"Offer",free:"interest-free",
 one:(n,o)=>`You overpay <em>${o} so'm</em>`,
 oneSub:(n,t,p)=>`The product costs ${p} so'm, but you pay ${t} so'm in total.`,
 best:(n,d)=>`${n} is cheapest: you save <em>${d} so'm</em>`,
 bestSub:(n,w)=>`Compared with the most expensive offer (${w}). The offer where you pay the least in total wins.`,negH:"Check your numbers",neg:"The payments add up to less than the price — one of the numbers is probably wrong.",
 tie:"The offers cost the same",empty:"Enter your numbers",emptySub:"Fill in the price, term and monthly payment."}
 };
-const SAMPLE=[{n:"",p:6000000,d:0,m:12,pm:650000}];
+const SAMPLE=[{n:"",p:3000000,d:0,m:12,pm:350000}];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=x=>Math.round(x).toLocaleString("ru-RU").replace(/ |,/g," ");
-const num=s=>+String(s).replace(/[^\d.]/g,"")||0;
+const nb=x=>fmt(x).replace(/\s/g,"\u00a0"); /* a number that never breaks across lines */
+/* soʻm has no decimals: drop ",50" at the end, then keep digits only ("650.000" is 650 000) */
+const num=s=>+String(s).replace(/[.,]\d{1,2}\s*$/,"").replace(/\D/g,"").slice(0,11)||0;
 let st={lang:"uz",offers:SAMPLE.map(o=>({...o})),edited:false};
 try{const s=JSON.parse(localStorage.getItem("nasiya-sodda")||"null");if(s&&s.offers&&s.offers.length)st=s.edited?s:{...st,lang:s.lang||"uz"}}catch(e){}
 /* /ru/ always opens in Russian and leaves the main page's saved language alone */
 const RU=location.pathname.startsWith("/ru"),keep=st.lang;
-const save=()=>{try{localStorage.setItem("nasiya-sodda",JSON.stringify(RU?{...st,lang:keep}:st))}catch(e){}};
+/* a shared link (#l=uz&o=price-down-months-monthly-name) opens with the sender's numbers;
+   the visitor's own saved numbers stay until they change something */
+let shared=false;
+try{const q=new URLSearchParams(location.hash.slice(1)),os=q.getAll("o").slice(0,3).map(s=>{const[p,d,m,pm,...n]=s.split("-");return{n:n.join("-").slice(0,40),p:num(p),d:num(d),m:num(m),pm:num(pm)}});
+ if(os.length){st={lang:q.get("l")||st.lang,offers:os,edited:true};shared=true}}catch(e){}
+const touch=()=>{if(shared){shared=false;history.replaceState(null,"",location.pathname+location.search)}};
+addEventListener("hashchange",()=>{if(location.hash.includes("o="))location.reload()});
+const shareUrl=()=>{const q=new URLSearchParams({l:st.lang});st.offers.filter(o=>{const r=calc(o);return r&&!r.neg}).forEach(o=>q.append("o",[o.p,o.d,o.m,o.pm,o.n.trim()].join("-").replace(/-$/,"")));return"https://nasiya-kalkulyator.github.io/"+(RU?"ru/":"")+"#"+q};
+const save=()=>{if(shared)return;try{localStorage.setItem("nasiya-sodda",JSON.stringify(RU?{...st,lang:keep}:st))}catch(e){}};
 
 function calc(o){
  const L=o.p-o.d,n=o.m,M=o.pm,total=o.d+n*M,over=total-o.p;
+ if(n>60)return{neg:true,k:"m",msg:"monthsBad"};
  if(!(o.p>0&&n>0&&M>0))return null;
- if(o.d>=o.p)return{neg:true,down:true};
- if(over<-0.5)return{neg:true};
+ if(o.p<50000)return{neg:true,k:"p",msg:"small",fix:true};
+ if(o.d>=o.p)return{neg:true,k:"d",msg:"downBad"};
+ if(n>1&&M>=o.p)return{neg:true,k:"pm",msg:"pmBad"};
+ if(over<-o.p*0.002)return{neg:true,k:"pm",msg:"neg"};
+ /* payments rounded to whole soʻm (or slightly down) still count as interest-free */
+ if(over<n)return{total,over:0,apr:0,per:0};
  let r=0;
  if(n*M>L&&L>0){let lo=1e-9,hi=2;
   const f=r=>M*(1-Math.pow(1+r,-n))/r-L;
@@ -220,7 +314,7 @@ const nm=(o,i)=>o.n.trim()||`${T[st.lang].offer} ${"ABC"[i]}`;
 
 function cards(){
  const t=T[st.lang];
- const f=(i,k,lab,unit)=>`<label for="${k}${i}">${lab}</label><div class="f"><input id="${k}${i}" data-i="${i}" data-k="${k}" inputmode="numeric" placeholder="${t.ph["p d m pm".split(" ").indexOf(k)]}" value="${st.offers[i][k]?(k=="m"?st.offers[i][k]:fmt(st.offers[i][k])):""}"><span>${unit}</span></div>`;
+ const f=(i,k,lab,unit)=>`<label for="${k}${i}">${lab}</label>${k=="m"?`<div class="quick">${[3,6,12].map(n=>`<button type="button" data-m="${n}" data-o="${i}" aria-label="${n} ${t.oy}">${n}</button>`).join("")}`:""}<div class="f"><input id="${k}${i}" data-i="${i}" data-k="${k}" inputmode="numeric" placeholder="${t.ph["p d m pm".split(" ").indexOf(k)]}" value="${st.offers[i][k]?(k=="m"?st.offers[i][k]:fmt(st.offers[i][k])):""}"><span>${unit}</span></div>${k=="m"?"</div>":""}<div class="hint" id="h_${k}${i}"></div>`;
  $("#offers").innerHTML=st.offers.map((o,i)=>`<article class="card" id="c${i}">
   <div class="ch"><span class="tag">${"ABC"[i]}</span><input aria-label="${t.name}" data-i="${i}" data-k="n" value="${esc(o.n)}" placeholder="${t.offer} ${"ABC"[i]}">${st.offers.length>1?`<button class="del" data-del="${i}" aria-label="${t.del}" title="${t.del}">×</button>`:""}</div>
   ${f(i,"p",t.price,t.som)}${f(i,"d",t.down,t.som)}${f(i,"m",t.months,t.oy)}${f(i,"pm",t.monthly,t.som)}
@@ -234,34 +328,91 @@ function results(){
  const t=T[st.lang],R=st.offers.map(calc);
  $("#sample").hidden=st.edited;$("#clear").hidden=st.offers.length==1&&!["n","p","d","m","pm"].some(k=>st.offers[0][k]);
  st.offers.forEach((o,i)=>{const r=R[i],el=$("#mini"+i);if(!el)return;
-  el.innerHTML=r&&r.neg?`<span class="warn">${r.down?t.downBad:t.neg}</span>`:r?`<div><span>${t.total}</span><b>${fmt(r.total)} ${t.som}</b></div><div><span>${t.over}</span><b>${fmt(r.over)} ${t.som}</b></div><div><span>${t.rate}</span><b>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</b></div>`:""});
+  el.innerHTML=r&&!r.neg?`<div><span>${t.total}</span><b>${fmt(r.total)} ${t.som}</b></div><div><span>${t.over}</span><b>${fmt(r.over)} ${t.som}</b></div><div><span>${t.rate}</span><b>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</b></div>`:"";
+  for(const k of["p","d","m","pm"])$("#h_"+k+i).innerHTML=r&&r.neg&&r.k==k?t[r.msg]+(r.fix?`<button class="fix" data-fix="${i}">${t.fix(fmt(o.p*1000))}</button>`:""):""});
  const ok=R.map((r,i)=>r&&!r.neg&&{r,i}).filter(Boolean);
  document.querySelectorAll(".card").forEach(c=>c.classList.remove("best"));
- $("#stats").innerHTML="";$("#extra").innerHTML="";$("table.stack").hidden=ok.length<2;
- const single=ok.length==1;$("#more").hidden=!single;$("#extra").hidden=!(single&&st.more);$("#help").hidden=!ok.length||single&&!st.more;$(".key").hidden=!ok.length;
+ for(const x of["avg","share","next","tiles","cap","img"])$("#"+x).hidden=true;
+ document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",st.offers[b.dataset.o].m==b.dataset.m));$("#extra").innerHTML="";$("table.stack").hidden=ok.length<2;
+ const single=ok.length==1;$("#more").hidden=!single;$("#extra").hidden=$("#inc").hidden=!(single&&st.more);budget();$("#help").hidden=!ok.length||single&&!st.more;$(".key").hidden=!ok.length;
  $("#more").textContent=st.more?t.less:t.more;$("#more").setAttribute("aria-expanded",!!st.more);
- if(!ok.length){const bad=R.find(r=>r&&r.neg);$("#verdict").innerHTML=bad?t.negH:t.empty;$("#vsub").textContent=bad?(bad.down?t.downBad:t.neg):t.emptySub;$("#bars").innerHTML="";$("#thead").innerHTML="";$("#tbody").innerHTML="";return}
+ if(!ok.length){const bad=R.find(r=>r&&r.neg);$("#verdict").innerHTML=bad?t.negH:t.empty;$("#vsub").textContent=bad?t[bad.msg]:t.emptySub;bar(bad?t.negH:"","");$("#bars").innerHTML="";$("#thead").innerHTML="";$("#tbody").innerHTML="";return}
  const s=[...ok].sort((a,b)=>a.r.total-b.r.total),b=s[0],w=s[s.length-1];
- if(ok.length==1){$("#verdict").innerHTML=t.one(esc(nm(st.offers[b.i],b.i)),fmt(b.r.over));$("#vsub").textContent=t.oneSub(0,fmt(b.r.total),fmt(st.offers[b.i].p));
-  const r=b.r;$("#stats").innerHTML=`<div class="hot"><span>${t.over}</span><b>${fmt(r.over)} ${t.som}</b></div><div><span>${t.total}</span><b>${fmt(r.total)} ${t.som}</b></div>`;
+ if(ok.length==1){const o=st.offers[b.i],L=o.p-o.d,z=!b.r.over;
+  if(!z){const k=Math.ceil(L/o.pm);$("#next").innerHTML=`<h3>${t.nextH}</h3><ul><li>${t.n1}</li>${st.offers.length<3?`<li><button data-cmp>${t.n2}</button></li>`:""}<li>${t.n3(nb(o.pm),k,nb(b.r.over))}</li></ul>`;$("#next").hidden=false;
+   /* Central Bank review, Dec 2024: 12-month plans add 39.6% on average. Only comparable for 12 months. */
+   if(o.m==12){const a=L*.396,d=b.r.over-a;$("#avg").innerHTML=t.avg(fmt(Math.round(a/1e4)*1e4),fmt(Math.round(Math.abs(d)/1e4)*1e4),Math.abs(d)<a*.05?0:d)+`<small>${t.avgSrc}</small>`;$("#avg").hidden=false}}
+  $("#verdict").innerHTML=z?t.zero:t.one("",nb(b.r.over));$("#vsub").textContent=z?t.zeroSub(fmt(b.r.total)):t.oneSub(0,fmt(b.r.total),fmt(o.p));
+  const r=b.r,k=r.over/o.pm;$("#img").hidden=z;
+  /* one tile per monthly payment; the yellow ones are the markup */
+  if(!z&&o.m<=24){$("#tiles").className="tiles n"+o.m;$("#tiles").innerHTML=tiles(o.m,k).map((x,i)=>`<i${x==1?' class="x"':x?` style="background:linear-gradient(90deg,rgba(255,255,255,.18) ${100-x*100}%,var(--acc) 0)"`:""}>${i+1}</i>`).join("");$("#tiles").hidden=false;
+   if(k>=.5&&k<o.m){$("#cap").textContent=t.tiles(Math.round(k),o.m);$("#cap").hidden=false}}
   $("#extra").innerHTML=`<div><span>${t.per}</span><b>${fmt(r.per)} ${t.som}</b></div><div><span>${t.rate}</span><b>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</b></div>`}
  else if(w.r.total-b.r.total<1){$("#verdict").innerHTML=t.tie;$("#vsub").textContent=""}
  else{$("#c"+b.i).classList.add("best");$("#verdict").innerHTML=t.best(esc(nm(st.offers[b.i],b.i)),fmt(w.r.total-b.r.total));$("#vsub").textContent=t.bestSub(0,nm(st.offers[w.i],w.i))}
+ $("#share").hidden=false;$("#tg").textContent=t.share;$("#copy").textContent=t.copy;$("#img").textContent=t.img;
+ $("#tg").href="https://t.me/share/url?url="+encodeURIComponent(shareUrl())+"&text="+encodeURIComponent(shareText());
+ if(ok.length==1)bar(t.over,fmt(b.r.over)+" "+t.som);else bar($("#verdict").textContent,"");
  const max=Math.max(...ok.map(x=>Math.max(x.r.total,st.offers[x.i].p)));
- $("#bars").innerHTML=ok.map(({r,i})=>{const o=st.offers[i],pp=Math.min(o.p,r.total)/max*100,op=Math.max(r.over,0)/max*100;
+ $(".key").hidden=!$("#tiles").hidden;$("#bars").innerHTML=!$("#tiles").hidden?"":ok.map(({r,i})=>{const o=st.offers[i],pp=Math.min(o.p,r.total)/max*100,op=Math.max(r.over,0)/max*100;
   return`<div class="row"><div class="nm"><span>${ok.length>1?"ABC"[i]+" · "+esc(nm(o,i)):t.total}</span><span>${fmt(r.total)} ${t.som}</span></div><div class="track"><div class="p" style="width:${pp}%"></div><div class="o" style="width:${op}%"></div></div></div>`}).join("");
  $("#thead").innerHTML=`<th></th><th>${t.total}</th><th>${t.over}</th><th>${t.per}</th><th>${t.rate}</th>`;
  $("#tbody").innerHTML=ok.map(({r,i})=>{const c=ok.length>1&&i==b.i?' class="win"':"";
-  return`<tr><td>${"ABC"[i]} · ${esc(nm(st.offers[i],i))}</td><td${c}>${fmt(r.total)} ${t.som}</td><td${c}>${fmt(r.over)} ${t.som}</td><td${c}>${fmt(r.per)} ${t.som}</td><td${c}>${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</td></tr>`}).join("");
+  return`<tr><td>${"ABC"[i]} · ${esc(nm(st.offers[i],i))}</td><td${c} data-l="${t.total}">${fmt(r.total)} ${t.som}</td><td${c} data-l="${t.over}">${fmt(r.over)} ${t.som}</td><td${c} data-l="${t.per}">${fmt(r.per)} ${t.som}</td><td${c} data-l="${t.rate}">${r.apr<0.05?t.free:r.apr.toFixed(1)+"%"}</td></tr>`}).join("");
 }
 
-function lang(l){if(!T[l])l="uz";st.lang=l;document.documentElement.lang=l=="uzc"?"uz-Cyrl":l;
+/* the income stays in this box: not saved, not shared */
+let income=0;
+function budget(){const x=only()||{o:st.offers[0]},t=T[st.lang],pm=x.o.pm,p=$("#incOut");p.className="";if(income<50000||!pm){p.textContent="";return}
+ const left=income-pm;if(left<0){p.className="warnt";p.textContent=t.notEnough}else p.innerHTML=t.left(nb(left))+(pm>income/2?" "+t.half:"")}
+$("#income").addEventListener("input",e=>{income=num(e.target.value);e.target.value=income?fmt(income):"";budget()});
+const tiles=(n,k)=>Array.from({length:n},(_,i)=>Math.min(1,Math.max(0,k-(n-1-i))));
+const only=()=>{const a=st.offers.map(o=>({o,r:calc(o)})).filter(x=>x.r&&!x.r.neg);return a.length==1&&a[0].r.over?a[0]:null};
+const shareText=()=>{const x=only();return x?T[st.lang].mine(fmt(x.r.over),fmt(x.o.p),fmt(x.r.total)):$("#verdict").textContent+". "+$("#vsub").textContent};
+/* phones: the answer stays at the bottom of the screen until the real one scrolls into view */
+let seen=false;
+function bar(a,b){const el=$("#bar");el.dataset.on=a?1:"";el.innerHTML=`<span>${esc(a)}</span><b>${esc(b)||"↓"}</b>`;showBar()}
+function showBar(){seen=$("#verdict").getBoundingClientRect().top<innerHeight-70;$("#bar").hidden=!$("#bar").dataset.on||seen||!st.edited}
+const look=()=>{const s=$("#verdict").getBoundingClientRect().top<innerHeight-70;if(s!=seen){seen=s;showBar()}};
+for(const e of["scroll","resize"])addEventListener(e,look,{passive:true});
+$("#bar").addEventListener("click",()=>{if(document.activeElement)document.activeElement.blur();$(".res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+/* keep it above the on-screen keyboard */
+if(window.visualViewport){const v=visualViewport,f=()=>{$("#bar").style.bottom=v.scale>1.01?"0":Math.max(0,innerHeight-v.height-v.offsetTop)+"px"};v.addEventListener("resize",f);v.addEventListener("scroll",f)}
+
+/* a story-sized picture (1080 x 1920) of the result */
+async function picture(){
+ const x=only();if(!x)return;const t=T[st.lang],{o,r}=x,c=document.createElement("canvas"),g=c.getContext("2d");c.width=1080;c.height=1920;
+ const words=Object.values(t).filter(v=>typeof v=="string").join("")+"0123456789";
+ try{await Promise.all([500,800].map(w=>document.fonts.load(w+" 60px Manrope",words)))}catch(e){}
+ const tx=(s,y,size,w,col,max=920)=>{do{g.font=`${w} ${size}px Manrope,system-ui,sans-serif`;size-=2}while(g.measureText(s).width>max&&size>20);g.fillStyle=col;g.fillText(s,80,y)};
+ const box=(X,Y,W,H,R,col)=>{g.fillStyle=col;g.beginPath();g.roundRect?g.roundRect(X,Y,W,H,R):g.rect(X,Y,W,H);g.fill()};
+ g.fillStyle="#1b45c9";g.fillRect(0,0,1080,1920);
+ tx("Nasiya",330,64,800,"#fff");
+ tx(t.cCash,450,42,500,"#d5defa");tx(fmt(o.p)+" "+t.som,520,68,800,"#fff");
+ tx(`${t.cTotal}: ${o.m} ${t.oy} × ${fmt(o.pm)}`+(o.d?` + ${fmt(o.d)}`:""),630,42,500,"#d5defa");tx(fmt(r.total)+" "+t.som,700,68,800,"#fff");
+ box(40,780,1000,330,48,"#ffd84a");tx(t.cOver,870,50,800,"#101418");tx("+"+fmt(r.over)+" "+t.som,1020,130,800,"#101418");
+ let y=1170;if(o.m<=24){const k=r.over/o.pm,n=o.m>12?8:6,w=(920-(n-1)*14)/n,H=o.m>12?84:104;
+  tiles(o.m,k).forEach((v,i)=>{const X=80+(i%n)*(w+14),Y=y+Math.floor(i/n)*(H+14);box(X,Y,w,H,18,"#4a6bd5");
+   if(v){g.save();g.beginPath();g.rect(X+w*(1-v),Y,w*v,H);g.clip();box(X,Y,w,H,18,"#ffd84a");g.restore()}});
+  y+=Math.ceil(o.m/n)*(H+14)+50;if(k>=.5&&k<o.m)tx(t.tiles(Math.round(k),o.m),y,42,800,"#fff")}
+ tx(t.cta,1600,44,500,"#d5defa");tx("nasiya-kalkulyator.github.io",1665,56,800,"#fff");
+ return new Promise(f=>c.toBlob(f,"image/png"))}
+let blob,url;
+$("#img").addEventListener("click",async()=>{const w=$("#img");if(w.disabled)return;w.disabled=true;w.textContent="…";
+ try{blob=await picture()}catch(e){blob=null}w.disabled=false;w.textContent=T[st.lang].img;if(!blob)return;const t=T[st.lang];if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+ $("#pic").src=url;$("#pic").alt=shareText();$("#dl").href=url;$("#dl").textContent=t.imgSave;$("#shut").textContent=t.close;$("#send").textContent=t.imgSend;
+ let can=false;try{can=navigator.canShare({files:[new File([blob],"nasiya.png",{type:"image/png"})]})}catch(e){}$("#send").hidden=!can;try{await $("#pic").decode()}catch(e){}$("#dlg").showModal()});
+$("#send").addEventListener("click",()=>{try{navigator.share({files:[new File([blob],"nasiya.png",{type:"image/png"})]}).catch(()=>{})}catch(e){}});
+$("#shut").addEventListener("click",()=>$("#dlg").close());
+$("#dlg").addEventListener("click",e=>{if(e.target==$("#dlg"))$("#dlg").close()});
+
+function lang(l){if(!Object.hasOwn(T,l))l="uz";st.lang=l;document.documentElement.lang=l=="uzc"?"uz-Cyrl":l;
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
  save();cards()}
 
 document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)lang(b.dataset.l)});
-$("#offers").addEventListener("input",e=>{const x=e.target,i=x.dataset.i,k=x.dataset.k;if(i==null)return;
+$("#offers").addEventListener("input",e=>{const x=e.target,i=x.dataset.i,k=x.dataset.k;if(i==null)return;touch();
  if(k=="n")st.offers[i].n=x.value;
  else{const pos=x.value.length-x.selectionStart;st.offers[i][k]=num(x.value);
   if(k!="m"){x.value=st.offers[i][k]?fmt(st.offers[i][k]):"";const p=Math.max(0,x.value.length-pos);x.setSelectionRange(p,p)}}
@@ -271,12 +422,24 @@ const own=new Set(st.edited?["p0","d0","m0","pm0"]:[]);
 $("#offers").addEventListener("input",e=>own.add(e.target.id));
 for(const ev of["focusin","click"])$("#offers").addEventListener(ev,e=>{const x=e.target;if(/^(p|d|m|pm)0$/.test(x.id)&&!own.has(x.id))x.select()});
 $("#more").addEventListener("click",()=>{st.more=!st.more;save();results()});
-$("#add").addEventListener("click",()=>{st.offers.push({n:"",p:st.offers[0].p||0,d:0,m:12,pm:0});st.edited=true;save();cards();$("#pm"+(st.offers.length-1)).focus()});
-$("#clear").addEventListener("click",()=>{st.offers=[{n:"",p:0,d:0,m:0,pm:0}];st.edited=true;st.more=false;save();cards();$("#p0").focus()});
+const addOffer=()=>{touch();st.offers.push({n:"",p:st.offers[0].p||0,d:0,m:st.offers[0].m||12,pm:0});st.edited=true;save();cards();$("#pm"+(st.offers.length-1)).focus()};
+$("#add").addEventListener("click",addOffer);
+$("#next").addEventListener("click",e=>{if(e.target.closest("[data-cmp]"))addOffer()});
+$("#copy").addEventListener("click",async()=>{const s=shareText()+"\n"+shareUrl(),b=$("#copy");
+ try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement("textarea");a.value=s;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return}
+ b.textContent=T[st.lang].copied;setTimeout(()=>b.textContent=T[st.lang].copy,2000)});
+$("#clear").addEventListener("click",()=>{touch();st.offers=[{n:"",p:0,d:0,m:0,pm:0}];st.edited=true;st.more=false;save();cards();$("#p0").focus()});
 $("#offers").addEventListener("click",e=>{
- const d=e.target.closest("[data-del]");if(d){st.offers.splice(+d.dataset.del,1);save();cards()}});
+ const q=e.target.closest("[data-m]");if(q){touch();st.offers[q.dataset.o].m=+q.dataset.m;st.edited=true;$("#m"+q.dataset.o).value=q.dataset.m;own.add("m0");save();results();return}
+ const d=e.target.closest("[data-del]");if(d){touch();st.offers.splice(+d.dataset.del,1);save();cards()}
+ /* "6 000" meant as 6 000 000: add the zeros to every amount written the same short way */
+ const x=e.target.closest("[data-fix]");if(x){touch();const o=st.offers[+x.dataset.fix],p=o.p;for(const k of["p","d","pm"])if(o[k]<=p)o[k]*=1000;st.edited=true;save();cards()}});
 lang(RU?"ru":st.lang);
 }
 </script>
+<script>if("serviceWorker" in navigator&&/^(nasiya-kalkulyator\.github\.io|localhost)$/.test(location.hostname))navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+<!-- visit counter: page address only, never the numbers in a shared link -->
+<script>window.goatcounter={path:()=>location.pathname}</script>
+<script data-goatcounter="https://bakhtiyorov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
